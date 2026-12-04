@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hərrac haqları | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body><div style="position:sticky;top:0;z-index:99;background:#e30613;color:#fff;text-align:center;padding:9px 16px;font:600 14px/1.4 Manrope,system-ui,sans-serif">Admin panel önizləməsi: burada yazılanlar yadda saxlanmır. Real panel saytda (iaai.az/admin) işləyəcək.</div>
+<aside class="side">
+  <div class="side-head"><a href="index.html">IAAI.az</a><small>Admin</small></div>
+      <div class="side-group">Əsas</div>
+          <a href="index.html" class=""><span>📊</span>Panel</a>
+          <a href="quotes.html" class=""><span>🧾</span>Təsdiqlənmiş qiymətlər</a>
+          <div class="side-group">Qiymətlər</div>
+          <a href="locations.html" class=""><span>📍</span>Yerlər və quru daşıma</a>
+          <a href="crud-t-ports.html" class=""><span>🚢</span>Limanlar və okean</a>
+          <a href="auction_fees.html" class="on"><span>🔨</span>Hərrac haqları</a>
+          <a href="crud-t-auctions.html" class=""><span>🏷️</span>Hərraclar (siyahı)</a>
+          <a href="crud-t-types.html" class=""><span>🚙</span>Nəqliyyat növləri</a>
+          <a href="settings-g-calc.html" class=""><span>🧮</span>Kalkulyator ayarları</a>
+          <a href="customs.html" class=""><span>🛃</span>Gömrük tarifləri</a>
+          <a href="history.html" class=""><span>🕓</span>Qiymət tarixçəsi</a>
+          <div class="side-group">Reklam və SEO</div>
+          <a href="crud-t-banners.html" class=""><span>📢</span>Bannerlər və reklam</a>
+          <a href="settings-g-ads.html" class=""><span>🪧</span>Reklam ayarları</a>
+          <a href="settings-g-seo.html" class=""><span>🔎</span>SEO və Google</a>
+          <a href="settings-g-code.html" class=""><span>📈</span>Analitika və kodlar</a>
+          <div class="side-group">Kontent</div>
+          <a href="settings-g-general.html" class=""><span>⚙️</span>Ümumi və dizayn</a>
+          <a href="sections.html" class=""><span>🧩</span>Bölmələr və menyu</a>
+          <a href="crud-t-pages.html" class=""><span>📄</span>Səhifələr</a>
+          <a href="crud-t-slide.html" class=""><span>🎞️</span>Slayder</a>
+          <a href="crud-t-service.html" class=""><span>🚚</span>Xidmətlər</a>
+          <a href="crud-t-step.html" class=""><span>🗺️</span>Marşrut mərhələləri</a>
+          <a href="settings-g-hero.html" class=""><span>🏠</span>Haqqımızda və rəqəmlər</a>
+          <a href="crud-t-feature.html" class=""><span>⭐</span>Üstünlüklər</a>
+          <a href="crud-t-gallery.html" class=""><span>🖼️</span>Qalereya</a>
+          <a href="crud-t-review.html" class=""><span>💬</span>Rəylər</a>
+          <a href="crud-t-faq.html" class=""><span>❓</span>Suallar (FAQ)</a>
+          <a href="settings-g-contact.html" class=""><span>📞</span>Əlaqə</a>
+        <div class="side-group">Hesab</div>
+  <a href="password.html" class=""><span>🔑</span>Şifrəni dəyiş</a>
+  <a href="../index.html" target="_blank"><span>↗</span>Sayta bax</a>
+  <a href="../index.html"><span>⏻</span>Çıxış</a>
+</aside>
+<main class="main">
+  <header class="top">
+    <button class="burger" onclick="document.body.classList.toggle('side-open')">☰</button>
+    <h1>Hərrac haqları</h1>
+    <span class="who">admin</span>
+  </header>
+  <div class="tabs">
+  <a href="?id=1" class="on">Copart</a><a href="?id=2" class="">IAAI</a></div>
+
+
+<form method="post" class="box form wide">
+  <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa">  <div class="box-head"><h2>Copart</h2>
+    <a href="https://www.copart.com/content/us/en/member-fees-us-non-licensed" target="_blank" rel="noopener" class="btn btn-sm">Rəsmi haqq səhifəsini aç ↗</a>  </div>
+  <p class="muted">Copart və IAAI saytları avtomatik oxumağa icazə vermir (bot-qoruma). Haqlar ildə 1-2 dəfə dəyişir. Dəyişəndə rəsmi səhifədəki cədvəli kopyalayıb aşağıya yapışdırın.</p>
+  <div class="grid-fields">
+    <label>Sabit haqlar, hər maşına ($)<input type="number" step="any" name="fee_fixed" value="130"><small class="muted">Gate + sənəd (title) + ekoloji + xidmət haqqı cəmi</small></label>
+    <label>Əlavə faiz (%)<input type="number" step="any" name="fee_percent" value="0"><small class="muted">Adətən 0. Broker faizi varsa yazın.</small></label>
+    <label>Son yoxlanılma tarixi<input type="date" name="checked_at" value="2026-10-09"><small class="muted">Saytda "... tarixli cədvələ əsasən" kimi göstərilir</small></label>
+    <label>Rəsmi haqq səhifəsinin linki<input type="url" name="fees_url" value="https://www.copart.com/content/us/en/member-fees-us-non-licensed"></label>
+  </div>
+
+      <h2>Alıcı haqqı (Buyer fee)</h2>
+    <p class="muted">Maşının qiymətinə görə pilləli haqq. Ən yuxarı pillə adətən faizlə olur (məs. $15 000+ → 7.5%).</p>
+    <details class="paste">
+      <summary>📋 Excel-dən və ya saytdan cədvəli yapışdır</summary>
+      <textarea name="paste[buyer]" rows="6" placeholder="Hər sətirdə: dən  dək  haqq&#10;0	49.99	25&#10;1000	1199.99	375&#10;15000	+	7.5%"></textarea>
+      <small class="muted">Doldursanız, aşağıdakı cədvəl tam bununla əvəz olunacaq. Faiz üçün "%" yazın, son pillənin "dək" xanasına "+" yazın.</small>
+    </details>
+    <div class="tbl-wrap">
+    <table class="tbl grid">
+      <tr><th>Qiymət: dən ($)</th><th>Qiymət: dək ($)</th><th>Haqq ($)</th><th>və ya faiz (%)</th></tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][0][from]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][0][to]" value="49.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][0][fixed]" value="25"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][0][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][1][from]" value="50"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][1][to]" value="99.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][1][fixed]" value="45"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][1][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][2][from]" value="100"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][2][to]" value="199.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][2][fixed]" value="80"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][2][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][3][from]" value="200"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][3][to]" value="299.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][3][fixed]" value="130"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][3][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][4][from]" value="300"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][4][to]" value="349.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][4][fixed]" value="137.5"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][4][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][5][from]" value="350"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][5][to]" value="399.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][5][fixed]" value="145"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][5][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][6][from]" value="400"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][6][to]" value="449.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][6][fixed]" value="175"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][6][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][7][from]" value="450"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][7][to]" value="499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][7][fixed]" value="185"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][7][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][8][from]" value="500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][8][to]" value="549.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][8][fixed]" value="205"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][8][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][9][from]" value="550"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][9][to]" value="599.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][9][fixed]" value="210"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][9][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][10][from]" value="600"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][10][to]" value="699.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][10][fixed]" value="240"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][10][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][11][from]" value="700"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][11][to]" value="799.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][11][fixed]" value="270"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][11][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][12][from]" value="800"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][12][to]" value="899.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][12][fixed]" value="295"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][12][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][13][from]" value="900"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][13][to]" value="999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][13][fixed]" value="320"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][13][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][14][from]" value="1000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][14][to]" value="1199.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][14][fixed]" value="375"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][14][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][15][from]" value="1200"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][15][to]" value="1299.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][15][fixed]" value="395"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][15][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][16][from]" value="1300"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][16][to]" value="1399.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][16][fixed]" value="410"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][16][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][17][from]" value="1400"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][17][to]" value="1499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][17][fixed]" value="430"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][17][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][18][from]" value="1500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][18][to]" value="1599.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][18][fixed]" value="445"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][18][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][19][from]" value="1600"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][19][to]" value="1699.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][19][fixed]" value="465"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][19][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][20][from]" value="1700"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][20][to]" value="1799.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][20][fixed]" value="485"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][20][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][21][from]" value="1800"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][21][to]" value="1999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][21][fixed]" value="510"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][21][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][22][from]" value="2000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][22][to]" value="2399.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][22][fixed]" value="535"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][22][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][23][from]" value="2400"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][23][to]" value="2499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][23][fixed]" value="570"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][23][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][24][from]" value="2500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][24][to]" value="2999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][24][fixed]" value="610"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][24][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][25][from]" value="3000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][25][to]" value="3499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][25][fixed]" value="655"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][25][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][26][from]" value="3500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][26][to]" value="3999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][26][fixed]" value="705"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][26][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][27][from]" value="4000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][27][to]" value="4499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][27][fixed]" value="725"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][27][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][28][from]" value="4500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][28][to]" value="4999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][28][fixed]" value="750"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][28][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][29][from]" value="5000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][29][to]" value="5499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][29][fixed]" value="775"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][29][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][30][from]" value="5500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][30][to]" value="5999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][30][fixed]" value="800"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][30][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][31][from]" value="6000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][31][to]" value="6499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][31][fixed]" value="825"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][31][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][32][from]" value="6500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][32][to]" value="6999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][32][fixed]" value="845"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][32][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][33][from]" value="7000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][33][to]" value="7499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][33][fixed]" value="880"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][33][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][34][from]" value="7500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][34][to]" value="7999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][34][fixed]" value="900"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][34][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][35][from]" value="8000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][35][to]" value="8499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][35][fixed]" value="925"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][35][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][36][from]" value="8500"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][36][to]" value="9999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][36][fixed]" value="945"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][36][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][37][from]" value="10000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][37][to]" value="14999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][37][fixed]" value="1000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][37][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][38][from]" value="15000"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][38][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][38][fixed]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][38][pct]" value="7.5"></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][39][from]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][39][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][39][fixed]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][39][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][40][from]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][40][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][40][fixed]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][40][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[buyer][41][from]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][41][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][41][fixed]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[buyer][41][pct]" value=""></td>
+        </tr>
+          </table>
+    </div>
+    <p class="muted">Sətri silmək üçün bütün xanalarını boşaldın. "Dək" boşdursa, pillə "və yuxarı" sayılır.</p>
+      <h2>İnternet təklif haqqı (Internet / Virtual bid fee)</h2>
+    <p class="muted">Onlayn təklif verildikdə tutulur. Proxy və Live fərqlidirsə, adətən Live (yüksək olan) yazılır.</p>
+    <details class="paste">
+      <summary>📋 Excel-dən və ya saytdan cədvəli yapışdır</summary>
+      <textarea name="paste[bid]" rows="6" placeholder="Hər sətirdə: dən  dək  haqq&#10;0	49.99	25&#10;1000	1199.99	375&#10;15000	+	7.5%"></textarea>
+      <small class="muted">Doldursanız, aşağıdakı cədvəl tam bununla əvəz olunacaq. Faiz üçün "%" yazın, son pillənin "dək" xanasına "+" yazın.</small>
+    </details>
+    <div class="tbl-wrap">
+    <table class="tbl grid">
+      <tr><th>Qiymət: dən ($)</th><th>Qiymət: dək ($)</th><th>Haqq ($)</th><th>və ya faiz (%)</th></tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][0][from]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][0][to]" value="99.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][0][fixed]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][0][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][1][from]" value="100"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][1][to]" value="499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][1][fixed]" value="50"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][1][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][2][from]" value="500"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][2][to]" value="999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][2][fixed]" value="65"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][2][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][3][from]" value="1000"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][3][to]" value="1499.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][3][fixed]" value="85"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][3][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][4][from]" value="1500"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][4][to]" value="1999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][4][fixed]" value="95"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][4][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][5][from]" value="2000"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][5][to]" value="3999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][5][fixed]" value="110"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][5][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][6][from]" value="4000"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][6][to]" value="5999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][6][fixed]" value="125"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][6][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][7][from]" value="6000"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][7][to]" value="7999.99" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][7][fixed]" value="145"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][7][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][8][from]" value="8000"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][8][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][8][fixed]" value="160"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][8][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][9][from]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][9][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][9][fixed]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][9][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][10][from]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][10][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][10][fixed]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][10][pct]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" step="any" class="num" name="tier[bid][11][from]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][11][to]" value="" placeholder="və yuxarı"></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][11][fixed]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[bid][11][pct]" value=""></td>
+        </tr>
+          </table>
+    </div>
+    <p class="muted">Sətri silmək üçün bütün xanalarını boşaldın. "Dək" boşdursa, pillə "və yuxarı" sayılır.</p>
+  
+  <div class="sticky-save"><button class="btn btn-brand">Yadda saxla</button></div>
+</form>
+
+<div class="box">
+  <h2>Yoxlama</h2>
+  <p class="muted">Cədvəli yoxlamaq üçün nümunə: hərrac qiyməti → ümumi hərrac xərci (alıcı + internet + sabit).</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Maşın qiyməti</th><th>Alıcı haqqı</th><th>İnternet haqqı</th><th>Sabit</th><th>Cəmi haqq</th></tr>
+          <tr><td>$1 000</td><td>$375</td><td>$85</td><td>$130</td><td><b>$590</b></td></tr>
+          <tr><td>$3 000</td><td>$655</td><td>$110</td><td>$130</td><td><b>$895</b></td></tr>
+          <tr><td>$5 000</td><td>$775</td><td>$125</td><td>$130</td><td><b>$1 030</b></td></tr>
+          <tr><td>$8 000</td><td>$925</td><td>$160</td><td>$130</td><td><b>$1 215</b></td></tr>
+          <tr><td>$12 000</td><td>$1 000</td><td>$160</td><td>$130</td><td><b>$1 290</b></td></tr>
+          <tr><td>$20 000</td><td>$1 500</td><td>$160</td><td>$130</td><td><b>$1 790</b></td></tr>
+      </table></div>
+</div>
+</main>
+<script>
+document.querySelectorAll('[data-confirm]').forEach(function (el) {
+  el.addEventListener('click', function (e) { if (!confirm(el.dataset.confirm)) e.preventDefault(); });
+});
+// Show a field only when another field has a given value (e.g. banner image vs code)
+document.querySelectorAll('[data-if]').forEach(function (box) {
+  var src = document.querySelector('[name="' + box.dataset.if + '"]');
+  if (!src) return;
+  var sync = function () { box.hidden = src.value !== box.dataset.ifValue; };
+  src.addEventListener('change', sync); sync();
+});
+// Simple formatting buttons for page text
+document.querySelectorAll('.rte-bar').forEach(function (bar) {
+  var ta = document.getElementById('f_' + bar.dataset.for);
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !ta) return;
+    var tag = b.dataset.tag, a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), out;
+    if (tag === 'a') { var href = prompt('Link (https://...)', 'https://'); if (!href) return; out = '<a href="' + href + '">' + (sel || href) + '</a>'; }
+    else if (tag === 'img') { var src = prompt('Şəklin linki (https://...)', 'https://'); if (!src) return; out = '<img src="' + src + '" alt="' + sel + '">'; }
+    else if (tag === 'ul') { out = '<ul>\n' + (sel || 'Bənd').split(/\n/).map(function (l) { return '  <li>' + l + '</li>'; }).join('\n') + '\n</ul>'; }
+    else out = '<' + tag + '>' + (sel || '') + '</' + tag + '>';
+    ta.setRangeText((/^(h2|h3|p|ul)$/.test(tag) ? '\n' : '') + out + (/^(h2|h3|p|ul)$/.test(tag) ? '\n' : ''), a, z, 'end');
+    ta.focus();
+  });
+});
+</script>
+<script>document.addEventListener("submit",function(e){e.preventDefault();alert("Bu önizləmədir: dəyişikliklər yadda saxlanmır. Real admin paneldə işləyəcək.");},true);</script></body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yerlər və quru daşıma | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body><div style="position:sticky;top:0;z-index:99;background:#e30613;color:#fff;text-align:center;padding:9px 16px;font:600 14px/1.4 Manrope,system-ui,sans-serif">Admin panel önizləməsi: burada yazılanlar yadda saxlanmır. Real panel saytda (iaai.az/admin) işləyəcək.</div>
+<aside class="side">
+  <div class="side-head"><a href="index.html">IAAI.az</a><small>Admin</small></div>
+      <div class="side-group">Əsas</div>
+          <a href="index.html" class=""><span>📊</span>Panel</a>
+          <a href="quotes.html" class=""><span>🧾</span>Təsdiqlənmiş qiymətlər</a>
+          <div class="side-group">Qiymətlər</div>
+          <a href="locations.html" class="on"><span>📍</span>Yerlər və quru daşıma</a>
+          <a href="crud-t-ports.html" class=""><span>🚢</span>Limanlar və okean</a>
+          <a href="auction_fees.html" class=""><span>🔨</span>Hərrac haqları</a>
+          <a href="crud-t-auctions.html" class=""><span>🏷️</span>Hərraclar (siyahı)</a>
+          <a href="crud-t-types.html" class=""><span>🚙</span>Nəqliyyat növləri</a>
+          <a href="settings-g-calc.html" class=""><span>🧮</span>Kalkulyator ayarları</a>
+          <a href="customs.html" class=""><span>🛃</span>Gömrük tarifləri</a>
+          <a href="history.html" class=""><span>🕓</span>Qiymət tarixçəsi</a>
+          <div class="side-group">Reklam və SEO</div>
+          <a href="crud-t-banners.html" class=""><span>📢</span>Bannerlər və reklam</a>
+          <a href="settings-g-ads.html" class=""><span>🪧</span>Reklam ayarları</a>
+          <a href="settings-g-seo.html" class=""><span>🔎</span>SEO və Google</a>
+          <a href="settings-g-code.html" class=""><span>📈</span>Analitika və kodlar</a>
+          <div class="side-group">Kontent</div>
+          <a href="settings-g-general.html" class=""><span>⚙️</span>Ümumi və dizayn</a>
+          <a href="sections.html" class=""><span>🧩</span>Bölmələr və menyu</a>
+          <a href="crud-t-pages.html" class=""><span>📄</span>Səhifələr</a>
+          <a href="crud-t-slide.html" class=""><span>🎞️</span>Slayder</a>
+          <a href="crud-t-service.html" class=""><span>🚚</span>Xidmətlər</a>
+          <a href="crud-t-step.html" class=""><span>🗺️</span>Marşrut mərhələləri</a>
+          <a href="settings-g-hero.html" class=""><span>🏠</span>Haqqımızda və rəqəmlər</a>
+          <a href="crud-t-feature.html" class=""><span>⭐</span>Üstünlüklər</a>
+          <a href="crud-t-gallery.html" class=""><span>🖼️</span>Qalereya</a>
+          <a href="crud-t-review.html" class=""><span>💬</span>Rəylər</a>
+          <a href="crud-t-faq.html" class=""><span>❓</span>Suallar (FAQ)</a>
+          <a href="settings-g-contact.html" class=""><span>📞</span>Əlaqə</a>
+        <div class="side-group">Hesab</div>
+  <a href="password.html" class=""><span>🔑</span>Şifrəni dəyiş</a>
+  <a href="../index.html" target="_blank"><span>↗</span>Sayta bax</a>
+  <a href="../index.html"><span>⏻</span>Çıxış</a>
+</aside>
+<main class="main">
+  <header class="top">
+    <button class="burger" onclick="document.body.classList.toggle('side-open')">☰</button>
+    <h1>Yerlər və quru daşıma</h1>
+    <span class="who">admin</span>
+  </header>
+  <p class="muted">Quru daşıma = maşının olduğu yerdən ABŞ limanına qədər. Saytda göstərilən daşınma = quru + okean (limana görə) + Poti→Bakı + digər haqlar.</p>
+
+<div class="cols2">
+  <form method="post" class="box">
+    <h2>Toplu qiymət dəyişikliyi</h2>
+    <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="bulk">
+    <div class="inline">
+      <select name="port"><option value="0">Bütün limanlar</option><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select>
+      <input type="number" step="any" name="amount" placeholder="məs. 25 və ya -10" required>
+      <select name="mode"><option value="fixed">$ əlavə et</option><option value="percent">% dəyiş</option></select>
+      <button class="btn btn-brand" data-confirm="Seçilmiş yerlərin hamısının quru daşıma qiyməti dəyişəcək. Davam edilsin?">Tətbiq et</button>
+    </div>
+    <small class="muted">Mənfi ədəd qiyməti azaldır. Nəticə $5-ə yuvarlaqlaşdırılır.</small>
+  </form>
+
+  <form method="post" enctype="multipart/form-data" class="box">
+    <h2>Excel / CSV</h2>
+    <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="import">
+    <p class="muted">Sütunlar: <code>state, city, port, land_price, active</code>. Liman adı paneldəki adla eyni olmalıdır. Mövcud yerlər yenilənir, yeniləri əlavə olunur.</p>
+    <div class="inline">
+      <input type="file" name="csv" accept=".csv,text/csv" required>
+      <button class="btn btn-brand">İmport et</button>
+      <a class="btn" href="?export=1">⬇ Export (CSV)</a>
+    </div>
+  </form>
+</div>
+
+<form method="post" class="box">
+  <h2>Yeni yer əlavə et</h2>
+  <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="add">
+  <div class="inline">
+    <input name="state" placeholder="Ştat (məs. Texas)" required>
+    <input name="city" placeholder="Şəhər / hərrac yeri" required>
+    <select name="port"><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select>
+    <input type="number" step="any" name="price" placeholder="Quru daşıma $" required>
+    <button class="btn btn-brand">Əlavə et</button>
+  </div>
+</form>
+
+<div class="box">
+  <form method="get" class="inline filter">
+    <input name="q" value="" placeholder="Axtar: ştat və ya şəhər">
+    <select name="port" onchange="this.form.submit()"><option value="0">Bütün limanlar</option><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select>
+    <button class="btn">Axtar</button>
+    <span class="muted">16 yer</span>
+  </form>
+
+  <form method="post" id="gridForm">
+    <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="save">
+    <div class="tbl-wrap">
+    <table class="tbl grid">
+      <tr><th>Ştat</th><th>Şəhər</th><th>Liman</th><th>Quru ($)</th><th>Saytda daşınma*</th><th>Aktiv</th><th></th></tr>
+              <tr class="">
+          <td>California</td>
+          <td>Los Angeles</td>
+          <td><select name="loc[14][port]"><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4" selected>Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[14][price]" value="175"></td>
+          <td class="muted nowrap">$2 175</td>
+          <td><input type="checkbox" name="loc[14][active]" value="1" checked></td>
+          <td><button form="del14" class="btn btn-sm btn-del" data-confirm="Los Angeles silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>California</td>
+          <td>Sacramento</td>
+          <td><select name="loc[16][port]"><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4" selected>Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[16][price]" value="375"></td>
+          <td class="muted nowrap">$2 375</td>
+          <td><input type="checkbox" name="loc[16][active]" value="1" checked></td>
+          <td><button form="del16" class="btn btn-sm btn-del" data-confirm="Sacramento silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>California</td>
+          <td>San Diego</td>
+          <td><select name="loc[15][port]"><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4" selected>Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[15][price]" value="250"></td>
+          <td class="muted nowrap">$2 250</td>
+          <td><input type="checkbox" name="loc[15][active]" value="1" checked></td>
+          <td><button form="del15" class="btn btn-sm btn-del" data-confirm="San Diego silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Florida</td>
+          <td>Miami</td>
+          <td><select name="loc[7][port]"><option value="1">New Jersey (NJ)</option><option value="2" selected>Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[7][price]" value="375"></td>
+          <td class="muted nowrap">$1 925</td>
+          <td><input type="checkbox" name="loc[7][active]" value="1" checked></td>
+          <td><button form="del7" class="btn btn-sm btn-del" data-confirm="Miami silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Florida</td>
+          <td>Orlando</td>
+          <td><select name="loc[8][port]"><option value="1">New Jersey (NJ)</option><option value="2" selected>Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[8][price]" value="325"></td>
+          <td class="muted nowrap">$1 875</td>
+          <td><input type="checkbox" name="loc[8][active]" value="1" checked></td>
+          <td><button form="del8" class="btn btn-sm btn-del" data-confirm="Orlando silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Georgia</td>
+          <td>Atlanta</td>
+          <td><select name="loc[6][port]"><option value="1">New Jersey (NJ)</option><option value="2" selected>Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[6][price]" value="275"></td>
+          <td class="muted nowrap">$1 825</td>
+          <td><input type="checkbox" name="loc[6][active]" value="1" checked></td>
+          <td><button form="del6" class="btn btn-sm btn-del" data-confirm="Atlanta silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Illinois</td>
+          <td>Chicago</td>
+          <td><select name="loc[13][port]"><option value="1" selected>New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[13][price]" value="425"></td>
+          <td class="muted nowrap">$2 025</td>
+          <td><input type="checkbox" name="loc[13][active]" value="1" checked></td>
+          <td><button form="del13" class="btn btn-sm btn-del" data-confirm="Chicago silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Massachusetts</td>
+          <td>Boston</td>
+          <td><select name="loc[5][port]"><option value="1" selected>New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[5][price]" value="325"></td>
+          <td class="muted nowrap">$1 925</td>
+          <td><input type="checkbox" name="loc[5][active]" value="1" checked></td>
+          <td><button form="del5" class="btn btn-sm btn-del" data-confirm="Boston silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>New Jersey</td>
+          <td>Avenel</td>
+          <td><select name="loc[2][port]"><option value="1" selected>New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[2][price]" value="150"></td>
+          <td class="muted nowrap">$1 750</td>
+          <td><input type="checkbox" name="loc[2][active]" value="1" checked></td>
+          <td><button form="del2" class="btn btn-sm btn-del" data-confirm="Avenel silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>New Jersey</td>
+          <td>Trenton</td>
+          <td><select name="loc[1][port]"><option value="1" selected>New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[1][price]" value="175"></td>
+          <td class="muted nowrap">$1 775</td>
+          <td><input type="checkbox" name="loc[1][active]" value="1" checked></td>
+          <td><button form="del1" class="btn btn-sm btn-del" data-confirm="Trenton silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>New York</td>
+          <td>Long Island</td>
+          <td><select name="loc[3][port]"><option value="1" selected>New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[3][price]" value="250"></td>
+          <td class="muted nowrap">$1 850</td>
+          <td><input type="checkbox" name="loc[3][active]" value="1" checked></td>
+          <td><button form="del3" class="btn btn-sm btn-del" data-confirm="Long Island silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>North Carolina</td>
+          <td>Raleigh</td>
+          <td><select name="loc[9][port]"><option value="1">New Jersey (NJ)</option><option value="2" selected>Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[9][price]" value="325"></td>
+          <td class="muted nowrap">$1 875</td>
+          <td><input type="checkbox" name="loc[9][active]" value="1" checked></td>
+          <td><button form="del9" class="btn btn-sm btn-del" data-confirm="Raleigh silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Pennsylvania</td>
+          <td>Philadelphia</td>
+          <td><select name="loc[4][port]"><option value="1" selected>New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3">Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[4][price]" value="225"></td>
+          <td class="muted nowrap">$1 825</td>
+          <td><input type="checkbox" name="loc[4][active]" value="1" checked></td>
+          <td><button form="del4" class="btn btn-sm btn-del" data-confirm="Philadelphia silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Texas</td>
+          <td>Austin</td>
+          <td><select name="loc[12][port]"><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3" selected>Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[12][price]" value="250"></td>
+          <td class="muted nowrap">$1 900</td>
+          <td><input type="checkbox" name="loc[12][active]" value="1" checked></td>
+          <td><button form="del12" class="btn btn-sm btn-del" data-confirm="Austin silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Texas</td>
+          <td>Dallas</td>
+          <td><select name="loc[11][port]"><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3" selected>Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[11][price]" value="275"></td>
+          <td class="muted nowrap">$1 925</td>
+          <td><input type="checkbox" name="loc[11][active]" value="1" checked></td>
+          <td><button form="del11" class="btn btn-sm btn-del" data-confirm="Dallas silinsin?">Sil</button></td>
+        </tr>
+              <tr class="">
+          <td>Texas</td>
+          <td>Houston</td>
+          <td><select name="loc[10][port]"><option value="1">New Jersey (NJ)</option><option value="2">Savannah (GA)</option><option value="3" selected>Houston (TX)</option><option value="4">Los Angeles (CA)</option></select></td>
+          <td><input type="number" step="any" class="num" name="loc[10][price]" value="150"></td>
+          <td class="muted nowrap">$1 800</td>
+          <td><input type="checkbox" name="loc[10][active]" value="1" checked></td>
+          <td><button form="del10" class="btn btn-sm btn-del" data-confirm="Houston silinsin?">Sil</button></td>
+        </tr>
+          </table>
+    </div>
+    <p class="muted">* Quru + okean + Poti→Bakı (hərrac haqqı, növ və xidmət haqqı daxil deyil).</p>
+    <div class="sticky-save"><button class="btn btn-brand">Dəyişiklikləri yadda saxla</button></div>
+  </form>
+      <form method="post" id="del14" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="14"></form>
+      <form method="post" id="del16" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="16"></form>
+      <form method="post" id="del15" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="15"></form>
+      <form method="post" id="del7" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="7"></form>
+      <form method="post" id="del8" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="8"></form>
+      <form method="post" id="del6" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="6"></form>
+      <form method="post" id="del13" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="13"></form>
+      <form method="post" id="del5" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="5"></form>
+      <form method="post" id="del2" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="2"></form>
+      <form method="post" id="del1" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="1"></form>
+      <form method="post" id="del3" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="3"></form>
+      <form method="post" id="del9" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="9"></form>
+      <form method="post" id="del4" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="4"></form>
+      <form method="post" id="del12" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="12"></form>
+      <form method="post" id="del11" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="11"></form>
+      <form method="post" id="del10" hidden><input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="10"></form>
+  </div>
+</main>
+<script>
+document.querySelectorAll('[data-confirm]').forEach(function (el) {
+  el.addEventListener('click', function (e) { if (!confirm(el.dataset.confirm)) e.preventDefault(); });
+});
+// Show a field only when another field has a given value (e.g. banner image vs code)
+document.querySelectorAll('[data-if]').forEach(function (box) {
+  var src = document.querySelector('[name="' + box.dataset.if + '"]');
+  if (!src) return;
+  var sync = function () { box.hidden = src.value !== box.dataset.ifValue; };
+  src.addEventListener('change', sync); sync();
+});
+// Simple formatting buttons for page text
+document.querySelectorAll('.rte-bar').forEach(function (bar) {
+  var ta = document.getElementById('f_' + bar.dataset.for);
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !ta) return;
+    var tag = b.dataset.tag, a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), out;
+    if (tag === 'a') { var href = prompt('Link (https://...)', 'https://'); if (!href) return; out = '<a href="' + href + '">' + (sel || href) + '</a>'; }
+    else if (tag === 'img') { var src = prompt('Şəklin linki (https://...)', 'https://'); if (!src) return; out = '<img src="' + src + '" alt="' + sel + '">'; }
+    else if (tag === 'ul') { out = '<ul>\n' + (sel || 'Bənd').split(/\n/).map(function (l) { return '  <li>' + l + '</li>'; }).join('\n') + '\n</ul>'; }
+    else out = '<' + tag + '>' + (sel || '') + '</' + tag + '>';
+    ta.setRangeText((/^(h2|h3|p|ul)$/.test(tag) ? '\n' : '') + out + (/^(h2|h3|p|ul)$/.test(tag) ? '\n' : ''), a, z, 'end');
+    ta.focus();
+  });
+});
+</script>
+<script>document.addEventListener("submit",function(e){e.preventDefault();alert("Bu önizləmədir: dəyişikliklər yadda saxlanmır. Real admin paneldə işləyəcək.");},true);</script></body>
+</html>

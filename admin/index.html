@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body><div style="position:sticky;top:0;z-index:99;background:#e30613;color:#fff;text-align:center;padding:9px 16px;font:600 14px/1.4 Manrope,system-ui,sans-serif">Admin panel önizləməsi: burada yazılanlar yadda saxlanmır. Real panel saytda (iaai.az/admin) işləyəcək.</div>
+<aside class="side">
+  <div class="side-head"><a href="index.html">IAAI.az</a><small>Admin</small></div>
+      <div class="side-group">Əsas</div>
+          <a href="index.html" class="on"><span>📊</span>Panel</a>
+          <a href="quotes.html" class=""><span>🧾</span>Təsdiqlənmiş qiymətlər</a>
+          <div class="side-group">Qiymətlər</div>
+          <a href="locations.html" class=""><span>📍</span>Yerlər və quru daşıma</a>
+          <a href="crud-t-ports.html" class=""><span>🚢</span>Limanlar və okean</a>
+          <a href="auction_fees.html" class=""><span>🔨</span>Hərrac haqları</a>
+          <a href="crud-t-auctions.html" class=""><span>🏷️</span>Hərraclar (siyahı)</a>
+          <a href="crud-t-types.html" class=""><span>🚙</span>Nəqliyyat növləri</a>
+          <a href="settings-g-calc.html" class=""><span>🧮</span>Kalkulyator ayarları</a>
+          <a href="customs.html" class=""><span>🛃</span>Gömrük tarifləri</a>
+          <a href="history.html" class=""><span>🕓</span>Qiymət tarixçəsi</a>
+          <div class="side-group">Reklam və SEO</div>
+          <a href="crud-t-banners.html" class=""><span>📢</span>Bannerlər və reklam</a>
+          <a href="settings-g-ads.html" class=""><span>🪧</span>Reklam ayarları</a>
+          <a href="settings-g-seo.html" class=""><span>🔎</span>SEO və Google</a>
+          <a href="settings-g-code.html" class=""><span>📈</span>Analitika və kodlar</a>
+          <div class="side-group">Kontent</div>
+          <a href="settings-g-general.html" class=""><span>⚙️</span>Ümumi və dizayn</a>
+          <a href="sections.html" class=""><span>🧩</span>Bölmələr və menyu</a>
+          <a href="crud-t-pages.html" class=""><span>📄</span>Səhifələr</a>
+          <a href="crud-t-slide.html" class=""><span>🎞️</span>Slayder</a>
+          <a href="crud-t-service.html" class=""><span>🚚</span>Xidmətlər</a>
+          <a href="crud-t-step.html" class=""><span>🗺️</span>Marşrut mərhələləri</a>
+          <a href="settings-g-hero.html" class=""><span>🏠</span>Haqqımızda və rəqəmlər</a>
+          <a href="crud-t-feature.html" class=""><span>⭐</span>Üstünlüklər</a>
+          <a href="crud-t-gallery.html" class=""><span>🖼️</span>Qalereya</a>
+          <a href="crud-t-review.html" class=""><span>💬</span>Rəylər</a>
+          <a href="crud-t-faq.html" class=""><span>❓</span>Suallar (FAQ)</a>
+          <a href="settings-g-contact.html" class=""><span>📞</span>Əlaqə</a>
+        <div class="side-group">Hesab</div>
+  <a href="password.html" class=""><span>🔑</span>Şifrəni dəyiş</a>
+  <a href="../index.html" target="_blank"><span>↗</span>Sayta bax</a>
+  <a href="../index.html"><span>⏻</span>Çıxış</a>
+</aside>
+<main class="main">
+  <header class="top">
+    <button class="burger" onclick="document.body.classList.toggle('side-open')">☰</button>
+    <h1>Panel</h1>
+    <span class="who">admin</span>
+  </header>
+  <div class="kpis">
+  <a class="kpi" href="quotes-status-new.html"><b>0</b><span>Yeni müraciət</span></a>
+  <a class="kpi" href="quotes.html"><b>0</b><span>Qüvvədə olan qiymət</span></a>
+  <div class="kpi"><b>0</b><span>Bu ay hesablanıb</span></div>
+  <a class="kpi" href="locations.html"><b>16</b><span>Aktiv yer</span></a>
+</div>
+
+<div class="box">
+  <div class="box-head"><h2>Tez qiymət yeniləmə</h2><span class="muted">Son yenilənmə: 05.12.2026 00:09</span></div>
+  <p class="muted">Okean daşıma qiyməti dəyişəndə yalnız buranı yeniləyin, bütün yerlərin qiyməti avtomatik dəyişəcək.</p>
+  <form method="post" action="crud-t-ports-quick-1.html" class="quick">
+    <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa">          <label>New Jersey (NJ)<div class="inp-pre"><span>$</span><input type="number" step="1" name="ocean[1]" value="1150"></div></label>
+          <label>Savannah (GA)<div class="inp-pre"><span>$</span><input type="number" step="1" name="ocean[2]" value="1100"></div></label>
+          <label>Houston (TX)<div class="inp-pre"><span>$</span><input type="number" step="1" name="ocean[3]" value="1200"></div></label>
+          <label>Los Angeles (CA)<div class="inp-pre"><span>$</span><input type="number" step="1" name="ocean[4]" value="1550"></div></label>
+        <label>Poti → Bakı<div class="inp-pre"><span>$</span><input type="number" step="1" name="poti_baku" value="450"></div></label>
+    <button class="btn btn-brand">Yadda saxla</button>
+  </form>
+</div>
+
+<div class="cols2">
+  <div class="box">
+    <div class="box-head"><h2>Google (SEO) yoxlaması</h2><a href="settings-g-seo.html">Ayarlar →</a></div>
+    <ul class="checklist">
+      <li class="no"><span>!</span><a href="settings-g-seo.html">Saytın əsas ünvanı yazılıb</a></li><li class="no"><span>!</span><a href="settings-g-seo.html">Google-da görünmə açıqdır</a></li><li class="no"><span>!</span><a href="settings-g-seo.html">Google Search Console təsdiqlənib</a></li><li class="ok"><span>✓</span><a href="settings-g-seo.html">SEO təsviri yazılıb</a></li><li class="no"><span>!</span><a href="settings-g-seo.html">Paylaşım şəkli yüklənib</a></li><li class="no"><span>!</span><a href="settings-g-code.html">Google Analytics qoşulub</a></li>    </ul>
+    <p class="muted">Fayllar: <a href="../robots.txt" target="_blank">robots.txt</a> · <a href="../sitemap.xml" target="_blank">sitemap.xml</a></p>
+  </div>
+  <div class="box">
+    <div class="box-head"><h2>Reklam</h2><a href="crud-t-banners.html">Bannerlər →</a></div>
+    <div class="kpis kpis-3">
+      <a class="kpi" href="crud-t-banners.html"><b>3</b><span>Aktiv banner</span></a>
+      <div class="kpi"><b>16</b><span>Göstərilmə</span></div>
+      <div class="kpi"><b>0</b><span>Klik</span></div>
+    </div>
+    <a class="btn btn-brand btn-sm" href="crud-t-banners-new-1.html">+ Yeni banner</a>
+  </div>
+</div>
+
+<div class="cols2">
+  <div class="box">
+    <div class="box-head"><h2>Son təsdiqlər</h2><a href="quotes.html">Hamısı →</a></div>
+    <p class="muted">Hələ təsdiq yoxdur.</p>  </div>
+  <div class="box">
+    <div class="box-head"><h2>Son qiymət dəyişiklikləri</h2><a href="history.html">Hamısı →</a></div>
+    <p class="muted">Dəyişiklik yoxdur.</p>  </div>
+</div>
+</main>
+<script>
+document.querySelectorAll('[data-confirm]').forEach(function (el) {
+  el.addEventListener('click', function (e) { if (!confirm(el.dataset.confirm)) e.preventDefault(); });
+});
+// Show a field only when another field has a given value (e.g. banner image vs code)
+document.querySelectorAll('[data-if]').forEach(function (box) {
+  var src = document.querySelector('[name="' + box.dataset.if + '"]');
+  if (!src) return;
+  var sync = function () { box.hidden = src.value !== box.dataset.ifValue; };
+  src.addEventListener('change', sync); sync();
+});
+// Simple formatting buttons for page text
+document.querySelectorAll('.rte-bar').forEach(function (bar) {
+  var ta = document.getElementById('f_' + bar.dataset.for);
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !ta) return;
+    var tag = b.dataset.tag, a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), out;
+    if (tag === 'a') { var href = prompt('Link (https://...)', 'https://'); if (!href) return; out = '<a href="' + href + '">' + (sel || href) + '</a>'; }
+    else if (tag === 'img') { var src = prompt('Şəklin linki (https://...)', 'https://'); if (!src) return; out = '<img src="' + src + '" alt="' + sel + '">'; }
+    else if (tag === 'ul') { out = '<ul>\n' + (sel || 'Bənd').split(/\n/).map(function (l) { return '  <li>' + l + '</li>'; }).join('\n') + '\n</ul>'; }
+    else out = '<' + tag + '>' + (sel || '') + '</' + tag + '>';
+    ta.setRangeText((/^(h2|h3|p|ul)$/.test(tag) ? '\n' : '') + out + (/^(h2|h3|p|ul)$/.test(tag) ? '\n' : ''), a, z, 'end');
+    ta.focus();
+  });
+});
+</script>
+<script>document.addEventListener("submit",function(e){e.preventDefault();alert("Bu önizləmədir: dəyişikliklər yadda saxlanmır. Real admin paneldə işləyəcək.");},true);</script></body>
+</html>

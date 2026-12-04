@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gömrük tarifləri | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body><div style="position:sticky;top:0;z-index:99;background:#e30613;color:#fff;text-align:center;padding:9px 16px;font:600 14px/1.4 Manrope,system-ui,sans-serif">Admin panel önizləməsi: burada yazılanlar yadda saxlanmır. Real panel saytda (iaai.az/admin) işləyəcək.</div>
+<aside class="side">
+  <div class="side-head"><a href="index.html">IAAI.az</a><small>Admin</small></div>
+      <div class="side-group">Əsas</div>
+          <a href="index.html" class=""><span>📊</span>Panel</a>
+          <a href="quotes.html" class=""><span>🧾</span>Təsdiqlənmiş qiymətlər</a>
+          <div class="side-group">Qiymətlər</div>
+          <a href="locations.html" class=""><span>📍</span>Yerlər və quru daşıma</a>
+          <a href="crud-t-ports.html" class=""><span>🚢</span>Limanlar və okean</a>
+          <a href="auction_fees.html" class=""><span>🔨</span>Hərrac haqları</a>
+          <a href="crud-t-auctions.html" class=""><span>🏷️</span>Hərraclar (siyahı)</a>
+          <a href="crud-t-types.html" class=""><span>🚙</span>Nəqliyyat növləri</a>
+          <a href="settings-g-calc.html" class=""><span>🧮</span>Kalkulyator ayarları</a>
+          <a href="customs.html" class="on"><span>🛃</span>Gömrük tarifləri</a>
+          <a href="history.html" class=""><span>🕓</span>Qiymət tarixçəsi</a>
+          <div class="side-group">Reklam və SEO</div>
+          <a href="crud-t-banners.html" class=""><span>📢</span>Bannerlər və reklam</a>
+          <a href="settings-g-ads.html" class=""><span>🪧</span>Reklam ayarları</a>
+          <a href="settings-g-seo.html" class=""><span>🔎</span>SEO və Google</a>
+          <a href="settings-g-code.html" class=""><span>📈</span>Analitika və kodlar</a>
+          <div class="side-group">Kontent</div>
+          <a href="settings-g-general.html" class=""><span>⚙️</span>Ümumi və dizayn</a>
+          <a href="sections.html" class=""><span>🧩</span>Bölmələr və menyu</a>
+          <a href="crud-t-pages.html" class=""><span>📄</span>Səhifələr</a>
+          <a href="crud-t-slide.html" class=""><span>🎞️</span>Slayder</a>
+          <a href="crud-t-service.html" class=""><span>🚚</span>Xidmətlər</a>
+          <a href="crud-t-step.html" class=""><span>🗺️</span>Marşrut mərhələləri</a>
+          <a href="settings-g-hero.html" class=""><span>🏠</span>Haqqımızda və rəqəmlər</a>
+          <a href="crud-t-feature.html" class=""><span>⭐</span>Üstünlüklər</a>
+          <a href="crud-t-gallery.html" class=""><span>🖼️</span>Qalereya</a>
+          <a href="crud-t-review.html" class=""><span>💬</span>Rəylər</a>
+          <a href="crud-t-faq.html" class=""><span>❓</span>Suallar (FAQ)</a>
+          <a href="settings-g-contact.html" class=""><span>📞</span>Əlaqə</a>
+        <div class="side-group">Hesab</div>
+  <a href="password.html" class=""><span>🔑</span>Şifrəni dəyiş</a>
+  <a href="../index.html" target="_blank"><span>↗</span>Sayta bax</a>
+  <a href="../index.html"><span>⏻</span>Çıxış</a>
+</aside>
+<main class="main">
+  <header class="top">
+    <button class="burger" onclick="document.body.classList.toggle('side-open')">☰</button>
+    <h1>Gömrük tarifləri</h1>
+    <span class="who">admin</span>
+  </header>
+  <div class="flash warn">Gömrük qaydaları dəyişə bilər. Buradakı dərəcələri rəsmi mənbə (customs.gov.az) ilə yoxlayın, kalkulyator yalnız təxmini məbləğ göstərir.</div>
+<form method="post" class="box form wide">
+  <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa">  <h2>Ümumi</h2>
+  <div class="grid-fields">
+            <label>1 USD = ? AZN<input type="number" step="any" name="usd_azn" value="1.70"></label>
+                <label>1 EUR = ? AZN<input type="number" step="any" name="eur_azn" value="1.95"></label>
+                <label>ƏDV (%)<input type="number" step="any" name="vat_percent" value="18"></label>
+                <label>&quot;Yeni&quot; rüsum cədvəli neçə yaşa qədər tətbiq olunur (il)<input type="number" step="any" name="new_car_max_age" value="3"></label>
+                <label>Köhnə maşın sayılır (yaşı bundan çox olanda, il)<input type="number" step="any" name="old_car_age" value="7"></label>
+                <label>Köhnə maşına aksiz artımı (%)<input type="number" step="any" name="old_car_excise_extra" value="0"></label>
+                <label>Hibrid üçün rüsum və aksiz endirimi (%)<input type="number" step="any" name="hybrid_discount" value="0"></label>
+                <label>Digər sabit gömrük yığımları (AZN)<input type="number" step="any" name="customs_fixed_fee" value="0"></label>
+                <label class="chk"><input type="checkbox" name="ev_exempt" value="1" checked> Elektrik maşınları rüsum, aksiz və ƏDV-dən azaddır</label>
+                <label class="span2">Kalkulyator altındakı qeyd<textarea name="customs_note" rows="2">Gömrük hesablaması təxminidir. Dəqiq məbləğ üçün rəsmi kalkulyatordan istifadə edin və ya bizimlə əlaqə saxlayın.</textarea></label>
+        </div>
+
+      <h2>Gömrük rüsumu (yeni maşınlar)</h2>
+    <div class="tbl-wrap">
+    <table class="tbl grid">
+      <tr><th>Həcm: dən (sm³)</th><th>Həcm: dək (sm³)</th><th>EUR, sabit</th><th>EUR / sm³</th></tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_new][0][from]" value="0"></td>
+          <td><input type="number" class="num" name="tier[duty_new][0][to]" value="1500"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][0][base]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][0][per_cc]" value="0.4"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_new][1][from]" value="1501"></td>
+          <td><input type="number" class="num" name="tier[duty_new][1][to]" value="3000"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][1][base]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][1][per_cc]" value="0.7"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_new][2][from]" value="3001"></td>
+          <td><input type="number" class="num" name="tier[duty_new][2][to]" value="99999"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][2][base]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][2][per_cc]" value="1.2"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_new][3][from]" value=""></td>
+          <td><input type="number" class="num" name="tier[duty_new][3][to]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][3][base]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][3][per_cc]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_new][4][from]" value=""></td>
+          <td><input type="number" class="num" name="tier[duty_new][4][to]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][4][base]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_new][4][per_cc]" value=""></td>
+        </tr>
+          </table>
+    </div>
+      <h2>Gömrük rüsumu (işlənmiş maşınlar)</h2>
+    <div class="tbl-wrap">
+    <table class="tbl grid">
+      <tr><th>Həcm: dən (sm³)</th><th>Həcm: dək (sm³)</th><th>EUR, sabit</th><th>EUR / sm³</th></tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_used][0][from]" value="0"></td>
+          <td><input type="number" class="num" name="tier[duty_used][0][to]" value="1500"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][0][base]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][0][per_cc]" value="0.7"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_used][1][from]" value="1501"></td>
+          <td><input type="number" class="num" name="tier[duty_used][1][to]" value="3000"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][1][base]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][1][per_cc]" value="1.2"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_used][2][from]" value="3001"></td>
+          <td><input type="number" class="num" name="tier[duty_used][2][to]" value="99999"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][2][base]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][2][per_cc]" value="1.5"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_used][3][from]" value=""></td>
+          <td><input type="number" class="num" name="tier[duty_used][3][to]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][3][base]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][3][per_cc]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[duty_used][4][from]" value=""></td>
+          <td><input type="number" class="num" name="tier[duty_used][4][to]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][4][base]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[duty_used][4][per_cc]" value=""></td>
+        </tr>
+          </table>
+    </div>
+      <h2>Aksiz vergisi</h2>
+    <div class="tbl-wrap">
+    <table class="tbl grid">
+      <tr><th>Həcm: dən (sm³)</th><th>Həcm: dək (sm³)</th><th>AZN, baza</th><th>AZN / sm³ (aşağı həddən yuxarı)</th></tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[excise][0][from]" value="0"></td>
+          <td><input type="number" class="num" name="tier[excise][0][to]" value="2000"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][0][base]" value="0"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][0][per_cc]" value="0.3"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[excise][1][from]" value="2001"></td>
+          <td><input type="number" class="num" name="tier[excise][1][to]" value="3000"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][1][base]" value="600"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][1][per_cc]" value="5"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[excise][2][from]" value="3001"></td>
+          <td><input type="number" class="num" name="tier[excise][2][to]" value="4000"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][2][base]" value="5600"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][2][per_cc]" value="13"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[excise][3][from]" value="4001"></td>
+          <td><input type="number" class="num" name="tier[excise][3][to]" value="5000"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][3][base]" value="18600"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][3][per_cc]" value="35"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[excise][4][from]" value="5001"></td>
+          <td><input type="number" class="num" name="tier[excise][4][to]" value="99999"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][4][base]" value="53600"></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][4][per_cc]" value="70"></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[excise][5][from]" value=""></td>
+          <td><input type="number" class="num" name="tier[excise][5][to]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][5][base]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][5][per_cc]" value=""></td>
+        </tr>
+              <tr>
+          <td><input type="number" class="num" name="tier[excise][6][from]" value=""></td>
+          <td><input type="number" class="num" name="tier[excise][6][to]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][6][base]" value=""></td>
+          <td><input type="number" step="any" class="num" name="tier[excise][6][per_cc]" value=""></td>
+        </tr>
+          </table>
+    </div>
+    <p class="muted">Sətri silmək üçün "dək", baza və sm³ xanalarını boşaldın. Boş sətirlərə yeni pillə yaza bilərsiniz.<br>
+  Aksiz = baza + (həcm − "dən" + 1) × AZN/sm³. Məsələn 2500 sm³ üçün: 600 + 500 × 5 = 3 100 AZN.</p>
+  <div class="actions"><button class="btn btn-brand">Yadda saxla</button></div>
+</form>
+</main>
+<script>
+document.querySelectorAll('[data-confirm]').forEach(function (el) {
+  el.addEventListener('click', function (e) { if (!confirm(el.dataset.confirm)) e.preventDefault(); });
+});
+// Show a field only when another field has a given value (e.g. banner image vs code)
+document.querySelectorAll('[data-if]').forEach(function (box) {
+  var src = document.querySelector('[name="' + box.dataset.if + '"]');
+  if (!src) return;
+  var sync = function () { box.hidden = src.value !== box.dataset.ifValue; };
+  src.addEventListener('change', sync); sync();
+});
+// Simple formatting buttons for page text
+document.querySelectorAll('.rte-bar').forEach(function (bar) {
+  var ta = document.getElementById('f_' + bar.dataset.for);
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !ta) return;
+    var tag = b.dataset.tag, a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), out;
+    if (tag === 'a') { var href = prompt('Link (https://...)', 'https://'); if (!href) return; out = '<a href="' + href + '">' + (sel || href) + '</a>'; }
+    else if (tag === 'img') { var src = prompt('Şəklin linki (https://...)', 'https://'); if (!src) return; out = '<img src="' + src + '" alt="' + sel + '">'; }
+    else if (tag === 'ul') { out = '<ul>\n' + (sel || 'Bənd').split(/\n/).map(function (l) { return '  <li>' + l + '</li>'; }).join('\n') + '\n</ul>'; }
+    else out = '<' + tag + '>' + (sel || '') + '</' + tag + '>';
+    ta.setRangeText((/^(h2|h3|p|ul)$/.test(tag) ? '\n' : '') + out + (/^(h2|h3|p|ul)$/.test(tag) ? '\n' : ''), a, z, 'end');
+    ta.focus();
+  });
+});
+</script>
+<script>document.addEventListener("submit",function(e){e.preventDefault();alert("Bu önizləmədir: dəyişikliklər yadda saxlanmır. Real admin paneldə işləyəcək.");},true);</script></body>
+</html>

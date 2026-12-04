@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bölmələr və menyu | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body><div style="position:sticky;top:0;z-index:99;background:#e30613;color:#fff;text-align:center;padding:9px 16px;font:600 14px/1.4 Manrope,system-ui,sans-serif">Admin panel önizləməsi: burada yazılanlar yadda saxlanmır. Real panel saytda (iaai.az/admin) işləyəcək.</div>
+<aside class="side">
+  <div class="side-head"><a href="index.html">IAAI.az</a><small>Admin</small></div>
+      <div class="side-group">Əsas</div>
+          <a href="index.html" class=""><span>📊</span>Panel</a>
+          <a href="quotes.html" class=""><span>🧾</span>Təsdiqlənmiş qiymətlər</a>
+          <div class="side-group">Qiymətlər</div>
+          <a href="locations.html" class=""><span>📍</span>Yerlər və quru daşıma</a>
+          <a href="crud-t-ports.html" class=""><span>🚢</span>Limanlar və okean</a>
+          <a href="auction_fees.html" class=""><span>🔨</span>Hərrac haqları</a>
+          <a href="crud-t-auctions.html" class=""><span>🏷️</span>Hərraclar (siyahı)</a>
+          <a href="crud-t-types.html" class=""><span>🚙</span>Nəqliyyat növləri</a>
+          <a href="settings-g-calc.html" class=""><span>🧮</span>Kalkulyator ayarları</a>
+          <a href="customs.html" class=""><span>🛃</span>Gömrük tarifləri</a>
+          <a href="history.html" class=""><span>🕓</span>Qiymət tarixçəsi</a>
+          <div class="side-group">Reklam və SEO</div>
+          <a href="crud-t-banners.html" class=""><span>📢</span>Bannerlər və reklam</a>
+          <a href="settings-g-ads.html" class=""><span>🪧</span>Reklam ayarları</a>
+          <a href="settings-g-seo.html" class=""><span>🔎</span>SEO və Google</a>
+          <a href="settings-g-code.html" class=""><span>📈</span>Analitika və kodlar</a>
+          <div class="side-group">Kontent</div>
+          <a href="settings-g-general.html" class=""><span>⚙️</span>Ümumi və dizayn</a>
+          <a href="sections.html" class="on"><span>🧩</span>Bölmələr və menyu</a>
+          <a href="crud-t-pages.html" class=""><span>📄</span>Səhifələr</a>
+          <a href="crud-t-slide.html" class=""><span>🎞️</span>Slayder</a>
+          <a href="crud-t-service.html" class=""><span>🚚</span>Xidmətlər</a>
+          <a href="crud-t-step.html" class=""><span>🗺️</span>Marşrut mərhələləri</a>
+          <a href="settings-g-hero.html" class=""><span>🏠</span>Haqqımızda və rəqəmlər</a>
+          <a href="crud-t-feature.html" class=""><span>⭐</span>Üstünlüklər</a>
+          <a href="crud-t-gallery.html" class=""><span>🖼️</span>Qalereya</a>
+          <a href="crud-t-review.html" class=""><span>💬</span>Rəylər</a>
+          <a href="crud-t-faq.html" class=""><span>❓</span>Suallar (FAQ)</a>
+          <a href="settings-g-contact.html" class=""><span>📞</span>Əlaqə</a>
+        <div class="side-group">Hesab</div>
+  <a href="password.html" class=""><span>🔑</span>Şifrəni dəyiş</a>
+  <a href="../index.html" target="_blank"><span>↗</span>Sayta bax</a>
+  <a href="../index.html"><span>⏻</span>Çıxış</a>
+</aside>
+<main class="main">
+  <header class="top">
+    <button class="burger" onclick="document.body.classList.toggle('side-open')">☰</button>
+    <h1>Bölmələr və menyu</h1>
+    <span class="who">admin</span>
+  </header>
+  <p class="muted">Ana səhifənin bölmələrini burada açıb bağlayın, sırasını dəyişin, başlıqlarını yazın. "Menyuda adı" boş qalsa, bölmə menyuda görünmür. Başlıqda <code>{sayt}</code> saytın adı ilə, Marşrut alt yazısında <code>{limanlar}</code> limanların siyahısı ilə əvəz olunur. Bölmələrin içindəki kartlar (xidmətlər, suallar və s.) sol menyudakı öz səhifələrində redaktə olunur.</p>
+<form method="post" class="box form wide">
+  <input type="hidden" name="csrf" value="fec7b933f640ef23339b31b36359b8fa">  <h2>Ümumi</h2>
+  <div class="grid-fields">
+          <label>Yuxarı menyudakı qırmızı düymə (boş = gizlədilir)<input type="text" name="nav_cta" value="Ödənişsiz məsləhət"></label>
+          <label>Menyuda &quot;Əlaqə&quot; linkinin adı (boş = gizlədilir)<input type="text" name="menu_contact" value="Əlaqə"></label>
+          <label>Slayder başlığının üstündəki kiçik yazı<input type="text" name="hero_eyebrow" value="ABŞ → Poti → Bakı"></label>
+          <label>Gömrük bölməsindəki rəsmi kalkulyator linki<input type="text" name="customs_link" value="https://e.customs.gov.az/for-individuals/calculator"></label>
+          <label>Həmin düymənin yazısı (boş = gizlədilir)<input type="text" name="customs_link_text" value="Rəsmi gömrük kalkulyatoru"></label>
+      </div>
+
+  <h2>Ana səhifənin bölmələri</h2>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[services][on]" value="1" checked> Xidmətlər</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[services][sort]" value="1"></label>
+                  <label>Menyuda adı<input type="text" name="sec[services][menu]" value="Xidmətlər"></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[services][eyebrow]" value="Xidmətlərimiz"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[services][title]" value="Hərracdan qapınıza qədər bir şirkət"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[services][text]" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[calculator][on]" value="1" checked> Daşınma kalkulyatoru</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[calculator][sort]" value="2"></label>
+                  <label>Menyuda adı<input type="text" name="sec[calculator][menu]" value="Kalkulyator"></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[calculator][eyebrow]" value="Onlayn kalkulyator"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[calculator][title]" value="Daşınma qiymətini hesablayın"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[calculator][text]" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[route][on]" value="1" checked> Marşrut</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[route][sort]" value="3"></label>
+                  <label>Menyuda adı<input type="text" name="sec[route][menu]" value="Marşrut"></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[route][eyebrow]" value="Marşrut"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[route][title]" value="Maşınınızın yolu: ABŞ → Poti → Bakı"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[route][text]" rows="2">Limanlar: {limanlar}</textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[why][on]" value="1" checked> Niyə biz</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[why][sort]" value="4"></label>
+                  <label>Menyuda adı<input type="text" name="sec[why][menu]" value=""></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[why][eyebrow]" value="Niyə {sayt}"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[why][title]" value="Amerikadan avtomobil gətirmədə etibarlı tərəfdaşınız"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[why][text]" rows="2">IAAI.az ABŞ hərraclarından Azərbaycana avtomobil gətirmə ilə məşğuldur. Maşının seçimindən gömrük rəsmiləşdirilməsinə qədər bütün prosesi bir yerdə idarə edirik, hər mərhələdə sizi məlumatlandırırıq.</textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[customs][on]" value="1" checked> Gömrük kalkulyatoru</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[customs][sort]" value="5"></label>
+                  <label>Menyuda adı<input type="text" name="sec[customs][menu]" value="Gömrük"></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[customs][eyebrow]" value="Gömrük"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[customs][title]" value="Gömrük xərcini təxmini hesablayın"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[customs][text]" rows="2">Azərbaycan gömrük qaydalarına əsasən rüsum, aksiz və ƏDV</textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[gallery][on]" value="1" checked> Qalereya</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[gallery][sort]" value="6"></label>
+                  <label>Menyuda adı<input type="text" name="sec[gallery][menu]" value=""></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[gallery][eyebrow]" value="Qalereya"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[gallery][title]" value="Gətirdiyimiz maşınlar"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[gallery][text]" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[reviews][on]" value="1" checked> Rəylər</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[reviews][sort]" value="7"></label>
+                  <label>Menyuda adı<input type="text" name="sec[reviews][menu]" value=""></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[reviews][eyebrow]" value="Rəylər"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[reviews][title]" value="Müştərilərimiz nə deyir"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[reviews][text]" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[faq][on]" value="1" checked> Suallar</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[faq][sort]" value="8"></label>
+                  <label>Menyuda adı<input type="text" name="sec[faq][menu]" value="Suallar"></label>
+          <label>Kiçik üst yazı<input type="text" name="sec[faq][eyebrow]" value="Suallar"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[faq][title]" value="Tez-tez verilən suallar"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[faq][text]" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+      <fieldset class="sec-row">
+      <legend>
+        <label class="chk"><input type="checkbox" name="sec[cta][on]" value="1" checked> Aşağı çağırış zolağı</label>
+      </legend>
+      <div class="sec-grid">
+        <label>Sıra<input type="number" step="any" name="sec[cta][sort]" value="9"></label>
+                <label class="wide-2">Başlıq<input type="text" name="sec[cta][title]" value="Maşınınızı bu gün sifariş edin"></label>
+        <label class="span-all">Alt yazı<textarea name="sec[cta][text]" rows="2">Lotun linkini göndərin, ümumi xərci və çatdırılma müddətini 15 dəqiqəyə hesablayaq.</textarea></label>
+      </div>
+    </fieldset>
+    <div class="actions sticky-save"><button class="btn btn-brand">Yadda saxla</button></div>
+</form>
+</main>
+<script>
+document.querySelectorAll('[data-confirm]').forEach(function (el) {
+  el.addEventListener('click', function (e) { if (!confirm(el.dataset.confirm)) e.preventDefault(); });
+});
+// Show a field only when another field has a given value (e.g. banner image vs code)
+document.querySelectorAll('[data-if]').forEach(function (box) {
+  var src = document.querySelector('[name="' + box.dataset.if + '"]');
+  if (!src) return;
+  var sync = function () { box.hidden = src.value !== box.dataset.ifValue; };
+  src.addEventListener('change', sync); sync();
+});
+// Simple formatting buttons for page text
+document.querySelectorAll('.rte-bar').forEach(function (bar) {
+  var ta = document.getElementById('f_' + bar.dataset.for);
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !ta) return;
+    var tag = b.dataset.tag, a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), out;
+    if (tag === 'a') { var href = prompt('Link (https://...)', 'https://'); if (!href) return; out = '<a href="' + href + '">' + (sel || href) + '</a>'; }
+    else if (tag === 'img') { var src = prompt('Şəklin linki (https://...)', 'https://'); if (!src) return; out = '<img src="' + src + '" alt="' + sel + '">'; }
+    else if (tag === 'ul') { out = '<ul>\n' + (sel || 'Bənd').split(/\n/).map(function (l) { return '  <li>' + l + '</li>'; }).join('\n') + '\n</ul>'; }
+    else out = '<' + tag + '>' + (sel || '') + '</' + tag + '>';
+    ta.setRangeText((/^(h2|h3|p|ul)$/.test(tag) ? '\n' : '') + out + (/^(h2|h3|p|ul)$/.test(tag) ? '\n' : ''), a, z, 'end');
+    ta.focus();
+  });
+});
+</script>
+<script>document.addEventListener("submit",function(e){e.preventDefault();alert("Bu önizləmədir: dəyişikliklər yadda saxlanmır. Real admin paneldə işləyəcək.");},true);</script></body>
+</html>
