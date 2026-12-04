@@ -113,7 +113,7 @@
     $('#grandTotal').textContent = r.price > 0 ? usd(r.total) : '-';
     // feed customs calculator
     var cv = $('#customsForm [name=value]');
-    if (r.price > 0 && (!cv.value || cv.dataset.auto === '1')) {
+    if (cv && r.price > 0 && (!cv.value || cv.dataset.auto === '1')) {
       cv.value = Math.round(r.price + r.transport);
       cv.dataset.auto = '1';
       renderCustoms();
@@ -201,4 +201,24 @@
     cf.addEventListener('input', function (e) { if (e.target.name === 'value') e.target.dataset.auto = '0'; renderCustoms(); });
     cf.addEventListener('change', renderCustoms);
   }
+})();
+
+// Popup banner: opens after a delay, stays closed for N days once dismissed
+(function () {
+  var pop = document.querySelector('.ad-pop');
+  if (!pop) return;
+  var key = 'adpop_' + pop.dataset.id, days = Math.max(0, +pop.dataset.days || 0);
+  try { var t = +localStorage.getItem(key); if (t && Date.now() - t < days * 864e5) return; } catch (e) {}
+  function close() {
+    pop.hidden = true;
+    try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  setTimeout(function () {
+    pop.hidden = false;
+    document.addEventListener('keydown', onKey);
+  }, Math.max(0, +pop.dataset.delay || 0) * 1000);
+  pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('.ad-pop-x')) close(); });
+  pop.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(close, 50); }); });
 })();
