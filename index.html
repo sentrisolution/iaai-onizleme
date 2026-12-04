@@ -1,436 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="az">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>IAAI.az Önizləmə</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>IAAI.az | Amerikadan Azərbaycana maşın gətirmə</title>
+<meta name="description" content="Copart və IAAI hərraclarından Azərbaycana avtomobil gətirmə. Şəffaf qiymət, onlayn kalkulyator, tam xidmət.">
+<meta property="og:title" content="IAAI.az | Amerikadan Azərbaycana maşın gətirmə">
+<meta property="og:description" content="Copart və IAAI hərraclarından Azərbaycana avtomobil gətirmə. Şəffaf qiymət, onlayn kalkulyator, tam xidmət.">
+<meta property="og:image" content="assets/img/slide-1.jpg"><link rel="preload" as="image" href="assets/img/slide-1.jpg"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* Preview of the PHP site: public page + admin panel, toggled by hash */
-:root { color-scheme: light; }
-body { background: #ffffff; color: #1e293b; }
-:root{
-  --brand: #f26b1d;
-  --ink: #0b1f3a;
-  --navy-2: #071428;
-  --text: #22324a;
-  --muted: #61708a;
-  --line: #e1e6ee;
-  --bg: #ffffff;
-  --bg-alt: #f3f5f9;
-  --ok: #16a34a;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(11, 31, 58, .05), 0 12px 32px rgba(11, 31, 58, .08);
-  --f-head: 'Archivo', 'Manrope', system-ui, sans-serif;
-  --f-body: 'Manrope', system-ui, -apple-system, sans-serif;
-}
-.site *{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; scroll-padding-top: 80px; }
-:root{ margin: 0; font-family: var(--f-body); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-.site img{ max-width: 100%; display: block; }
-.site a{ color: var(--brand); }
-.site h1, .site h2, .site h3, .site h4{ font-family: var(--f-head); color: var(--ink); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.015em; text-wrap: balance; }
-.site .wrap{ max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-.site .narrow{ max-width: 820px; }
-.site .btn{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font: inherit; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s, border-color .15s; white-space: nowrap; }
-.site .btn:hover{ transform: translateY(-1px); }
-.site .btn:disabled{ opacity: .6; cursor: wait; }
-.site .btn-lg{ padding: 15px 28px; font-size: 1.02rem; }
-.site .btn-brand{ background: var(--brand); color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 35%, transparent); }
-.site .btn-ghost{ background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.4); backdrop-filter: blur(4px); }
-.site .btn-ghost:hover{ background: rgba(255,255,255,.18); }
-.site .btn-outline{ background: transparent; color: var(--ink); border-color: var(--line); }
-.site .btn-outline:hover{ border-color: var(--ink); }
-.site .btn-wa{ background: #25d366; color: #fff; }
-.site .topbar{ background: var(--navy-2); color: #a9b6cc; font-size: .86rem; }
-.site .topbar-in{ display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; }
-.site .topbar a{ color: #dbe3ef; text-decoration: none; }
-.site .topbar a:hover{ color: #fff; }
-.site .tb-left, .site .tb-right{ display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-.site .nav{ position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 4px 20px rgba(11,31,58,.05); }
-.site .nav-in{ display: flex; align-items: center; gap: 28px; height: 76px; }
-.site .logo{ display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.site .logo img{ height: 46px; width: auto; }
-.site .logo-mark{ display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--brand); color: #fff; }
-.site .logo-text{ display: flex; flex-direction: column; line-height: 1; }
-.site .logo-text b{ font-family: var(--f-head); font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; }
-.site .logo-text small{ font-size: .68rem; text-transform: uppercase; letter-spacing: .18em; color: var(--muted); margin-top: 4px; font-weight: 700; }
-.site .menu{ display: flex; align-items: center; gap: 26px; margin-left: auto; }
-.site .menu a{ color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem; position: relative; padding: 6px 0; }
-.site .menu a::after{ content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--brand); transition: right .2s; }
-.site .menu a:hover::after{ right: 0; }
-.site .burger{ display: none; background: none; border: 0; padding: 8px; cursor: pointer; margin-left: auto; }
-.site .burger i{ display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
-.site .slider{ position: relative; height: clamp(520px, 78vh, 720px); background: var(--navy-2); overflow: hidden; color: #fff; }
-.site .slide{ position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s; }
-.site .slide.active{ opacity: 1; visibility: visible; }
-.site .slide img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s ease-out; }
-.site .slide.active img{ transform: scale(1); }
-.site .slide::after{ content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,20,40,.92) 0%, rgba(7,20,40,.7) 42%, rgba(7,20,40,.15) 100%), linear-gradient(0deg, rgba(7,20,40,.6), transparent 40%); }
-.site .slide-in{ position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
-.site .slide h1{ color: #fff; font-size: clamp(2.1rem, 5vw, 3.9rem); font-weight: 800; max-width: 720px; margin-bottom: 18px; }
-.site .slide p{ font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: #d3dbe8; max-width: 580px; margin: 0 0 30px; }
-.site .slide .eyebrow, .site .slide h1, .site .slide p, .site .slide .hero-cta{ opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
-.site .slide.active .eyebrow, .site .slide.active h1, .site .slide.active p, .site .slide.active .hero-cta{ opacity: 1; transform: none; }
-.site .slide.active h1{ transition-delay: .15s; }
-.site .slide.active p{ transition-delay: .3s; }
-.site .slide.active .hero-cta{ transition-delay: .45s; }
-.site .hero-cta{ display: flex; gap: 12px; flex-wrap: wrap; }
-.site .eyebrow{ display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .16em; color: var(--brand); margin-bottom: 14px; }
-.site .eyebrow::before{ content: ''; width: 28px; height: 2px; background: currentColor; }
-.site .sl-arrow{ position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); background: rgba(7,20,40,.35); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; transition: background .2s; }
-.site .sl-arrow:hover{ background: var(--brand); border-color: var(--brand); }
-.site .sl-arrow.prev{ left: 24px; }
-.site .sl-arrow.next{ right: 24px; }
-.site .sl-dots{ position: absolute; left: 0; right: 0; bottom: 86px; z-index: 3; display: flex; justify-content: center; gap: 10px; }
-.site .sl-dots button{ width: 34px; height: 4px; border-radius: 4px; border: 0; background: rgba(255,255,255,.35); cursor: pointer; padding: 0; }
-.site .sl-dots button.on{ background: var(--brand); }
-.site .trust{ position: relative; z-index: 5; margin-top: -56px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(4, 1fr); }
-.site .trust > div{ padding: 26px 24px; border-right: 1px solid var(--line); }
-.site .trust > div:last-child{ border-right: 0; }
-.site .trust b{ display: block; font-family: var(--f-head); font-size: 2rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
-.site .trust span{ color: var(--muted); font-weight: 600; font-size: .92rem; }
-.site .section{ padding: 96px 0; }
-.site .section.alt{ background: var(--bg-alt); }
-.site .section-head{ text-align: center; margin: 0 auto 48px; max-width: 760px; }
-.site .section-head.left{ text-align: left; margin-left: 0; }
-.site .section-head h2{ font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; }
-.site .section-head p{ color: var(--muted); margin: 0; }
-.site .eyebrow.dark{ color: var(--brand); }
-.site .updated{ display: inline-block; background: #e8f7ee; color: #116b35 !important; padding: 6px 14px; border-radius: 99px; font-size: .9rem; font-weight: 600; }
-.site .card{ background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
-.site .services{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-.site .svc{ background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column; }
-.site .svc:hover{ transform: translateY(-4px); box-shadow: var(--shadow); }
-.site .svc-img{ aspect-ratio: 4/3; overflow: hidden; }
-.site .svc-img img{ width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.site .svc:hover .svc-img img{ transform: scale(1.06); }
-.site .svc-body{ padding: 22px 22px 26px; position: relative; }
-.site .svc-n{ position: absolute; top: -24px; right: 18px; width: 48px; height: 48px; border-radius: 12px; background: var(--brand); color: #fff; display: grid; place-items: center; font-family: var(--f-head); font-weight: 800; box-shadow: 0 8px 18px color-mix(in srgb, var(--brand) 40%, transparent); }
-.site .svc h3{ font-size: 1.2rem; margin-top: 6px; }
-.site .svc p{ color: var(--muted); margin: 0; font-size: .95rem; }
-.site .calc{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-.site .calc-form label{ display: block; font-weight: 700; font-size: .9rem; color: var(--ink); margin-bottom: 16px; }
-.site .calc-form small{ display: block; color: var(--muted); font-weight: 500; margin-top: 4px; }
-.site input, .site select, .site textarea{ width: 100%; font: inherit; padding: 12px 14px; margin-top: 6px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); transition: border .15s, box-shadow .15s; }
-.site input:focus, .site select:focus, .site textarea:focus{ outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
-.site .row2{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.site .hint{ color: var(--muted); font-size: .88rem; margin: 8px 0 0; }
-.site .calc-result .empty{ color: var(--muted); text-align: center; padding: 56px 0; }
-.site .lines{ list-style: none; padding: 0; margin: 0 0 12px; }
-.site .lines li{ display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: .95rem; }
-.site .lines li span{ color: var(--muted); }
-.site .lines li.note{ border-bottom: 0; padding: 8px 0 0; font-size: .84rem; }
-.site .lines li.note span{ color: var(--muted); }
-.site .lines li.note + li.note{ padding-top: 2px; }
-.site .lines li b{ white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
-.site .sum{ display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; font-weight: 700; }
-.site .sum b{ font-family: var(--f-head); font-size: 1.35rem; color: var(--ink); font-variant-numeric: tabular-nums; }
-.site .sum.grand{ border-top: 2px solid var(--ink); margin-top: 4px; }
-.site .sum.grand b{ font-size: 1.8rem; color: var(--brand); }
-.site .sum.struck b{ text-decoration: line-through; color: var(--muted); }
-.site .disclaimer{ text-align: center; color: var(--muted); font-size: .88rem; max-width: 760px; margin: 24px auto 0; }
-.site .calc-result .btn-outline{ margin-top: 16px; }
-.site .lock{ margin-top: 20px; background: var(--bg-alt); border-radius: 12px; padding: 18px; border: 1px solid var(--line); }
-.site .lock h3{ font-size: 1.05rem; margin-bottom: 4px; }
-.site .lock p{ margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
-.site .lock form{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.site .lock form input{ margin: 0; }
-.site .lock form button{ grid-column: 1 / -1; }
-.site .lock-ok p{ color: var(--text); }
-.site .code{ font-size: 1.2rem; color: var(--brand); letter-spacing: .05em; }
-.site .lock-actions{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.site .hp{ position: absolute !important; left: -9999px; }
-.site .route-sec{ background: var(--ink); color: #c4cfdf; position: relative; overflow: hidden; }
-.site .route-sec::before{ content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px; }
-.site .route-sec .wrap{ position: relative; }
-.site .route-sec h2{ color: #fff; }
-.site .route-sec .section-head p{ color: #93a3bb; }
-.site .route{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; }
-.site .route::before{ content: ''; position: absolute; top: 22px; left: 10%; right: 10%; border-top: 2px dashed rgba(255,255,255,.25); }
-.site .route li{ position: relative; text-align: center; padding: 0 6px; }
-.site .route-dot{ position: relative; z-index: 1; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--brand); color: #fff; font-family: var(--f-head); font-weight: 800; font-size: 1.1rem; box-shadow: 0 0 0 6px rgba(242,107,29,.18); }
-.site .route-days{ display: block; margin: 16px 0 6px; font-family: var(--f-head); font-weight: 700; color: var(--brand); font-size: .95rem; }
-.site .route h3{ color: #fff; font-size: 1.12rem; }
-.site .route p{ margin: 0; font-size: .92rem; color: #9fb0c8; }
-.site .about{ display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
-.site .about-img{ position: relative; border-radius: var(--radius); overflow: visible; }
-.site .about-img img{ border-radius: var(--radius); width: 100%; aspect-ratio: 4/5; object-fit: cover; box-shadow: var(--shadow); }
-.site .about-badge{ position: absolute; right: -20px; bottom: 32px; background: var(--brand); color: #fff; padding: 20px 24px; border-radius: 12px; box-shadow: var(--shadow); }
-.site .about-badge b{ display: block; font-family: var(--f-head); font-size: 2rem; line-height: 1; }
-.site .about-badge span{ font-weight: 600; font-size: .9rem; }
-.site .about-text h2{ font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
-.site .lead{ font-size: 1.07rem; color: var(--muted); margin: 0 0 28px; }
-.site .feats{ display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; }
-.site .feat{ display: flex; gap: 14px; align-items: flex-start; }
-.site .f-icon{ flex: none; display: grid; place-items: center; font-size: 1.35rem; width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, var(--brand) 12%, #fff); }
-.site .f-img{ flex: none; width: 48px; height: 48px; object-fit: cover; border-radius: 12px; }
-.site .feat h3{ font-size: 1.02rem; margin-bottom: 4px; }
-.site .feat p{ color: var(--muted); margin: 0; font-size: .92rem; }
-.site .gallery{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.site .gallery figure{ margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--bg-alt); }
-.site .gallery img{ width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.site .gallery figcaption{ padding: 12px 14px; font-size: .92rem; color: var(--muted); }
-.site .gallery figcaption b{ color: var(--ink); }
-.site .grid3{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.site .review{ margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-.site .review p{ margin: 0 0 16px; }
-.site .review footer{ display: flex; align-items: center; gap: 10px; color: var(--muted); }
-.site .review footer img{ width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-.site .review footer b{ color: var(--ink); }
-.site .faq{ border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: #fff; }
-.site .faq summary{ padding: 18px 22px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; color: var(--ink); }
-.site .faq summary::-webkit-details-marker{ display: none; }
-.site .faq summary::after{ content: '+'; font-size: 1.5rem; line-height: 1; color: var(--brand); transition: transform .2s; }
-.site .faq[open] summary::after{ transform: rotate(45deg); }
-.site .faq div{ padding: 0 22px 18px; color: var(--muted); }
-.site .cta-band{ position: relative; color: #fff; background: var(--navy-2); overflow: hidden; }
-.site .cta-band::before{ content: ''; position: absolute; inset: 0; background: var(--cta-img, none) center/cover no-repeat; }
-.site .cta-band::after{ content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,20,40,.94), rgba(7,20,40,.75) 60%, color-mix(in srgb, var(--brand) 55%, transparent)); }
-.site .cta-in{ position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-block: 72px; flex-wrap: wrap; }
-.site .cta-in h2{ color: #fff; font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
-.site .cta-in p{ color: #c8d2e2; margin: 0; max-width: 560px; }
-.site .cta-actions{ display: flex; gap: 12px; flex-wrap: wrap; }
-.site .foot{ background: var(--navy-2); color: #93a3bb; padding-top: 64px; }
-.site .foot-grid{ display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 48px; }
-.site .foot .logo{ color: #fff; }
-.site .foot .logo-text small{ color: #7b8aa3; }
-.site .foot-about{ margin: 18px 0; max-width: 360px; font-size: .94rem; }
-.site .foot h4{ color: #fff; font-size: 1.05rem; margin-bottom: 16px; }
-.site .foot-grid > div:not(:first-child){ display: flex; flex-direction: column; gap: 10px; }
-.site .foot-grid a{ color: #b7c3d6; text-decoration: none; }
-.site .foot-grid a:hover{ color: #fff; }
-.site .socials{ display: flex; gap: 10px; flex-wrap: wrap; }
-.site .socials a{ padding: 7px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 99px; font-size: .88rem; }
-.site .map{ width: 100%; height: 300px; border: 0; border-radius: var(--radius); margin-bottom: 40px; }
-.site .foot-bottom{ border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; font-size: .88rem; }
-.site .wa-float{ position: fixed; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(37, 211, 102, .45); z-index: 60; }
-.site.qview{ background: var(--bg-alt); padding: 32px 0; min-height: 100vh; }
-.site .quote-logo{ margin-bottom: 20px; }
-.site .quote-head{ display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.site .quote-head small{ color: var(--muted); }
-.site .quote-head h1{ font-size: 2rem; color: var(--brand); letter-spacing: .04em; }
-.site .badge{ padding: 6px 12px; border-radius: 99px; font-weight: 700; font-size: .85rem; white-space: nowrap; }
-.site .badge.ok{ background: #dcfce7; color: #166534; }
-.site .badge.off{ background: #fee2e2; color: #991b1b; }
-.site .muted{ color: var(--muted); }
-.site .notice{ background: #fff7ed; border: 1px solid #fed7aa; padding: 14px 16px; border-radius: 12px; margin-top: 12px; }
-.site .err{ color: #b91c1c; }
-@media (max-width: 1080px){.site .services{ grid-template-columns: repeat(2, 1fr); }
-.site .route{ grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
-.site .route::before{ display: none; }
-.site .hide-md{ display: none; }
-}
-@media (max-width: 960px){.site .calc, .site .about{ grid-template-columns: 1fr; }
-.site .about{ gap: 40px; }
-.site .about-img img{ aspect-ratio: 16/10; }
-.site .about-badge{ right: 16px; }
-.site .burger{ display: block; }
-.site .nav-cta{ display: none; }
-.site .nav-in{ height: 68px; }
-.site .menu{ position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 8px 20px 20px; box-shadow: 0 20px 40px rgba(11,31,58,.15); margin: 0; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; }
-.site .menu a{ padding: 14px 0; border-bottom: 1px solid var(--line); }
-.site .menu a::after{ display: none; }
-.site.menu-open .menu{ visibility: visible; opacity: 1; transform: none; }
-.site .trust{ grid-template-columns: 1fr 1fr; }
-.site .trust > div:nth-child(2){ border-right: 0; }
-.site .trust > div:nth-child(-n+2){ border-bottom: 1px solid var(--line); }
-.site .foot-grid{ grid-template-columns: 1fr 1fr; }
-.site .foot-grid > div:first-child{ grid-column: 1 / -1; }
-.site .sl-arrow{ display: none; }
-}
-@media (max-width: 600px){.site .wrap{ padding: 0 16px; }
-.site .section{ padding: 64px 0; }
-.site .card{ padding: 20px; }
-.site .lock form, .site .row2, .site .feats{ grid-template-columns: 1fr; }
-.site .services{ grid-template-columns: 1fr; }
-.site .route{ grid-template-columns: 1fr; text-align: left; }
-.site .route li{ display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; text-align: left; }
-.site .route-dot{ grid-row: span 3; }
-.site .route-days{ margin: 0 0 2px; }
-.site .slider{ height: 600px; }
-.site .slide::after{ background: linear-gradient(0deg, rgba(7,20,40,.95) 10%, rgba(7,20,40,.55) 70%, rgba(7,20,40,.35)); }
-.site .slide-in{ justify-content: flex-end; padding-bottom: 110px; }
-.site .sl-dots{ bottom: 76px; }
-.site .trust b{ font-size: 1.5rem; }
-.site .trust > div{ padding: 18px 16px; }
-.site .foot-grid{ grid-template-columns: 1fr; }
-.site .hide-sm{ display: none; }
-.site .topbar-in{ justify-content: center; }
-.site .tb-left{ display: none; }
-}
-@media (prefers-reduced-motion: reduce){.site *, .site .slide, .site .slide img{ transition: none !important; }
-html{ scroll-behavior: auto; }
-}
-@media print{.site .lock-actions, .site .wa-float{ display: none; }
-.site.qview{ background: #fff; }
-}
-.site{font-family:"Manrope",system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
-
-.adm{ --brand: #e8590c; --ink: #0f172a; --text: #1e293b; --muted: #64748b; --line: #e2e8f0; --bg: #f4f6f8; }
-.adm *{ box-sizing: border-box; }
-.adm{ margin: 0; font-family: 'Manrope', system-ui, sans-serif; color: var(--text); background: var(--bg); font-size: 15px; line-height: 1.5; }
-.adm a{ color: var(--brand); }
-.adm h1, .adm h2{ color: var(--ink); margin: 0; }
-.adm h2{ font-size: 1.1rem; margin-bottom: 12px; }
-.adm .muted{ color: var(--muted); }
-.adm .nowrap{ white-space: nowrap; }
-.adm code{ background: #f1f5f9; padding: 1px 6px; border-radius: 4px; }
-.adm .side{ position: fixed; inset: 0 auto 0 0; width: 250px; background: var(--ink); color: #cbd5e1; overflow-y: auto; padding: 0 10px 24px; z-index: 20; }
-.adm .side-head{ padding: 20px 10px 12px; }
-.adm .side-head a{ color: #fff; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
-.adm .side-head small{ display: block; color: #64748b; }
-.adm .side-group{ text-transform: uppercase; font-size: .7rem; letter-spacing: .08em; color: #64748b; padding: 16px 10px 6px; font-weight: 700; }
-.adm .side a:not(.side-head a){ display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; color: #cbd5e1; text-decoration: none; font-weight: 600; font-size: .92rem; }
-.adm .side a:not(.side-head a):hover{ background: rgba(255,255,255,.06); color: #fff; }
-.adm .side a.on{ background: var(--brand); color: #fff !important; }
-.adm .side a span{ width: 20px; text-align: center; }
-.adm .main{ margin-left: 250px; padding: 0 28px 48px; max-width: 1300px; }
-.adm .top{ display: flex; align-items: center; gap: 16px; padding: 22px 0; }
-.adm .top h1{ font-size: 1.5rem; flex: 1; }
-.adm .who{ color: var(--muted); font-weight: 600; }
-.adm .burger{ display: none; font-size: 1.4rem; background: none; border: 0; cursor: pointer; }
-.adm .box{ background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
-.adm .box-head{ display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
-.adm .box-head h2{ margin: 0; }
-.adm .cols2{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.adm .cols2 > .box{ margin-bottom: 0; }
-.adm .cols2 + .box, .adm .box + .cols2{ margin-top: 20px; }
-.adm .cols2{ margin-bottom: 20px; }
-.adm .kpis{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
-.adm .kpi{ background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit; }
-.adm .kpi b{ display: block; font-size: 1.9rem; color: var(--ink); }
-.adm .kpi span{ color: var(--muted); font-size: .9rem; }
-.adm a.kpi:hover{ border-color: var(--brand); }
-.adm input, .adm select, .adm textarea{ font: inherit; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); width: 100%; }
-.adm input:focus, .adm select:focus, .adm textarea:focus{ outline: none; border-color: var(--brand); }
-.adm input[type=checkbox]{ width: auto; }
-.adm input[type=color]{ height: 44px; padding: 4px; width: 100px; }
-.adm .form{ max-width: 720px; }
-.adm .form.wide{ max-width: none; }
-.adm .form label{ display: block; font-weight: 600; margin-bottom: 14px; color: var(--ink); }
-.adm .form label > input, .adm .form label > select, .adm .form label > textarea{ margin-top: 5px; }
-.adm .chk{ display: flex !important; align-items: center; gap: 8px; font-weight: 600; }
-.adm .grid-fields{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 20px; margin-bottom: 12px; }
-.adm .span2{ grid-column: 1 / -1; }
-.adm .form h2{ margin-top: 12px; }
-.adm .actions{ display: flex; gap: 10px; margin-top: 8px; }
-.adm .thumb{ max-width: 200px; max-height: 120px; border-radius: 8px; margin: 8px 0; display: block; border: 1px solid var(--line); }
-.adm .thumb.sm{ max-width: 60px; max-height: 44px; margin: 0; }
-.adm .inline{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.adm .inline input, .adm .inline select{ width: auto; flex: 1 1 140px; }
-.adm .filter{ margin-bottom: 14px; }
-.adm .quick{ display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; align-items: end; }
-.adm .quick label{ font-weight: 600; font-size: .9rem; }
-.adm .inp-pre{ display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 8px; margin-top: 4px; background: #fff; }
-.adm .inp-pre span{ padding: 0 0 0 10px; color: var(--muted); }
-.adm .inp-pre input{ border: 0; }
-.adm .btn{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; }
-.adm .btn:hover{ border-color: var(--ink); }
-.adm .btn-brand{ background: var(--brand); border-color: var(--brand); color: #fff; }
-.adm .btn-brand:hover{ filter: brightness(.95); border-color: var(--brand); }
-.adm .btn-sm{ padding: 5px 10px; font-size: .85rem; }
-.adm .btn-del{ color: #b91c1c; }
-.adm .btn-del:hover{ border-color: #b91c1c; }
-.adm .tbl-wrap{ overflow-x: auto; }
-.adm .tbl{ width: 100%; border-collapse: collapse; }
-.adm .tbl th{ text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); }
-.adm .tbl td{ padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.adm .tbl small{ color: var(--muted); }
-.adm .tbl tr.off td{ opacity: .45; }
-.adm .tbl tr.click{ cursor: pointer; }
-.adm .tbl tr.click:hover td{ background: #f8fafc; }
-.adm .tbl.grid td{ padding: 6px 8px; }
-.adm .tbl.grid input.num{ width: 110px; }
-.adm .tbl.grid select{ min-width: 160px; }
-.adm .row-actions{ display: flex; gap: 6px; justify-content: flex-end; }
-.adm .row-actions form{ margin: 0; }
-.adm .sticky-save{ position: sticky; bottom: 0; background: linear-gradient(transparent, #fff 30%); padding: 16px 0 4px; }
-.adm .tabs{ display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-.adm .tabs a{ padding: 9px 18px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 700; }
-.adm .tabs a.on{ background: var(--ink); color: #fff; border-color: var(--ink); }
-.adm .paste{ margin-bottom: 12px; }
-.adm .paste summary{ cursor: pointer; font-weight: 700; color: var(--brand); padding: 6px 0; }
-.adm .paste textarea{ margin: 8px 0 4px; font-family: ui-monospace, monospace; font-size: .88rem; }
-.adm .flash{ padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-weight: 600; }
-.adm .flash.ok{ background: #dcfce7; color: #166534; }
-.adm .flash.err{ background: #fee2e2; color: #991b1b; }
-.adm .flash.warn{ background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
-.adm .badge{ padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: .8rem; }
-.adm .badge.ok{ background: #dcfce7; color: #166534; }
-.adm .badge.off{ background: #fee2e2; color: #991b1b; }
-.adm .st{ padding: 3px 9px; border-radius: 99px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
-.adm .st-new{ background: #dbeafe; color: #1e40af; }
-.adm .st-contacted{ background: #fef3c7; color: #92400e; }
-.adm .st-won{ background: #dcfce7; color: #166534; }
-.adm .st-lost{ background: #f1f5f9; color: #64748b; }
-.adm .up{ color: #dc2626; }
-.adm .down{ color: #16a34a; }
-.adm .pager{ display: flex; gap: 4px; margin-top: 14px; flex-wrap: wrap; }
-.adm .pager a{ padding: 6px 11px; border-radius: 6px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
-.adm .pager a.on{ background: var(--brand); color: #fff; border-color: var(--brand); }
-@media (max-width: 960px){.adm .side{ transform: translateX(-100%); transition: transform .2s; }
-.adm.side-open .side{ transform: none; box-shadow: 0 0 40px rgba(0,0,0,.3); }
-.adm .main{ margin-left: 0; padding: 0 16px 40px; }
-.adm .burger{ display: block; }
-.adm .cols2{ grid-template-columns: 1fr; }
-.adm .kpis{ grid-template-columns: 1fr 1fr; }
-}
-
-.site .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.site .nav { top: env(safe-area-inset-top, 0px); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 70; background: #071428; }
-.site .wa-float { right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-.switcher { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 100; display: flex; gap: 4px; padding: 5px; background: #0f172a; border-radius: 99px; box-shadow: 0 10px 30px rgba(15,23,42,.35); font-family: 'Manrope', system-ui, sans-serif; }
-.switcher a { color: #cbd5e1; text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 18px; border-radius: 99px; white-space: nowrap; }
-.switcher a.on { background: #f26b1d; color: #fff; }
-.switcher a:focus-visible, .site a:focus-visible, .adm a:focus-visible, button:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 110; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px; font-family: 'Manrope', sans-serif; font-weight: 600; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-.demo-note { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 14px; margin-bottom: 16px; }
-.view[hidden] { display: none !important; }
-.adm { min-height: 100vh; padding-bottom: 80px; }
-.adm .main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-@media (min-width: 961px) { .adm .main { padding-left: 28px; padding-right: 28px; } }
-.adm .side { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-.qview { background: #f3f5f9; min-height: 100vh; padding-block: 32px 100px; }
-.adm .slide-admin { display: grid; gap: 16px; margin-bottom: 20px; }
-.adm .sa-row { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-.adm .sa-row img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
-.adm .sa-row label { display: block; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
-.adm .sa-row label input, .adm .sa-row label textarea { margin-top: 4px; }
-@media (max-width: 700px) { .adm .sa-row { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-</style>
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+<style>:root{--brand:#e30613}</style>
 </head>
 <body>
 
-<nav class="switcher" aria-label="Önizləmə">
-  <a href="#sayt" id="swSite" class="on">Sayt</a>
-  <a href="#admin" id="swAdmin">Admin panel</a>
-</nav>
-<div class="toast" id="toast" hidden></div>
-
-<!-- ================= PUBLIC SITE ================= -->
-<div class="site view" id="viewSite" data-menu-root>
 <div class="topbar">
   <div class="wrap topbar-in">
     <div class="tb-left">
-      <span>📞 +994 55 423 44 56</span>
-      <span class="hide-sm">✉ info@iaai.az</span>
-      <span class="hide-md">🕘 B.e – Şənbə, 10:00 – 19:00</span>
-    </div>
+      <a href="tel:+994554234456">📞 +994 55 423 44 56</a>
+      <a href="mailto:info@iaai.az" class="hide-sm">✉ info@iaai.az</a>
+      <span class="hide-md">🕘 B.e.-Şənbə, 10:00-19:00</span>    </div>
     <div class="tb-right">
-      <a href="https://wa.me/994554234456" target="_blank" rel="noopener" class="hide-sm">WhatsApp</a>
-      <a href="#qiymet-yoxla">Qiymət təsdiqini yoxla</a>
+            <a href="quote.php">Qiymət təsdiqini yoxla</a>
     </div>
   </div>
 </div>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M3 20h2l3-7h12l4 7h5v5h-3a3 3 0 0 1-6 0H12a3 3 0 0 1-6 0H3z" fill="currentColor"/></svg></span><span class="logo-text"><b>IAAI.az</b><small>Auto Logistics</small></span></a>
+    <a href="#top" class="logo"><span class="logo-text">IAAI<span>.az</span></span></a>
     <nav class="menu" id="menu">
       <a href="#services">Xidmətlər</a>
       <a href="#calculator">Kalkulyator</a>
@@ -439,51 +37,57 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <a href="#faq">Suallar</a>
       <a href="#contact">Əlaqə</a>
     </nav>
-    <a href="https://wa.me/994554234456?text=Salam" class="btn btn-brand nav-cta" target="_blank" rel="noopener">Pulsuz məsləhət</a>
+    <a href="https://wa.me/994554234456?text=Salam%2C%20ma%C5%9F%C4%B1n%20g%C9%99tirm%C9%99k%20ist%C9%99yir%C9%99m" class="btn btn-brand nav-cta" target="_blank" rel="noopener">Ödənişsiz məsləhət</a>
     <button class="burger" aria-label="Menyu" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <section class="slider" aria-roledescription="carousel" aria-label="Xidmətlərimiz">
-  <div class="slide active" aria-hidden="false">
-    <img src="img/slide-1.jpg" alt="">
-    <div class="wrap slide-in">
-      <span class="eyebrow">ABŞ → Poti → Bakı</span>
-      <h1>Amerikadan Azərbaycana avtomobil daşınması</h1>
-      <p>Copart və IAAI hərraclarından alış, ABŞ daxilində daşınma, okean yolu ilə Poti və Bakıya çatdırılma.</p>
-      <div class="hero-cta"><a href="#calculator" class="btn btn-brand btn-lg">Qiyməti hesabla</a><a href="https://wa.me/994554234456?text=Salam" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="slide active" aria-hidden="false">
+      <img src="assets/img/slide-1.jpg" alt="" fetchpriority="high">
+      <div class="wrap slide-in">
+        <span class="eyebrow">ABŞ → Poti → Bakı</span>
+        <h1>Amerikadan Azərbaycana avtomobil daşınması</h1>
+        <p>Copart və IAAI hərraclarından alış, ABŞ daxilində daşınma, okean yolu ilə Poti və Bakıya çatdırılma.</p>        <div class="hero-cta">
+          <a href="#calculator" class="btn btn-brand btn-lg">Qiyməti hesabla</a>
+          <a href="https://wa.me/994554234456?text=Salam" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="slide" aria-hidden="true">
-    <img src="img/slide-2.jpg" alt="">
-    <div class="wrap slide-in">
-      <span class="eyebrow">ABŞ → Poti → Bakı</span>
-      <h1>Qiymət dəyişsə də, sizin qiymətiniz dəyişmir</h1>
-      <p>Onlayn hesablayın, qiyməti 3 günlük təsbit edin və təsdiq kodunu alın.</p>
-      <div class="hero-cta"><a href="#calculator" class="btn btn-brand btn-lg">Qiyməti sabitlə</a><a href="https://wa.me/994554234456?text=Salam" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="slide" aria-hidden="true">
+      <img src="assets/img/slide-2.jpg" alt="" loading="lazy">
+      <div class="wrap slide-in">
+        <span class="eyebrow">ABŞ → Poti → Bakı</span>
+        <h1>Qiymət dəyişsə də, sizin qiymətiniz dəyişmir</h1>
+        <p>Onlayn hesablayın, qiyməti 3 günlük təsbit edin və təsdiq kodunu alın.</p>        <div class="hero-cta">
+          <a href="#calculator" class="btn btn-brand btn-lg">Qiyməti sabitlə</a>
+          <a href="https://wa.me/994554234456?text=Salam" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="slide" aria-hidden="true">
-    <img src="img/slide-3.jpg" alt="">
-    <div class="wrap slide-in">
-      <span class="eyebrow">ABŞ → Poti → Bakı</span>
-      <h1>Hərracdan qapınıza qədər tam xidmət</h1>
-      <p>Sənədləşmə, sığorta və gömrük rəsmiləşdirilməsi bizim üzərimizdə. 55–95 gündə maşınınız Bakıda.</p>
-      <div class="hero-cta"><a href="#contact" class="btn btn-brand btn-lg">Bizimlə əlaqə</a><a href="https://wa.me/994554234456?text=Salam" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="slide" aria-hidden="true">
+      <img src="assets/img/slide-3.jpg" alt="" loading="lazy">
+      <div class="wrap slide-in">
+        <span class="eyebrow">ABŞ → Poti → Bakı</span>
+        <h1>Hərracdan qapınıza qədər tam xidmət</h1>
+        <p>Sənədləşmə, sığorta və gömrük rəsmiləşdirilməsi bizim üzərimizdə. 55-95 gündə maşınınız Bakıda.</p>        <div class="hero-cta">
+          <a href="#calculator" class="btn btn-brand btn-lg">Bizimlə əlaqə</a>
+          <a href="https://wa.me/994554234456?text=Salam" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
     </div>
-  </div>
-  <button class="sl-arrow prev" aria-label="Əvvəlki">‹</button>
-  <button class="sl-arrow next" aria-label="Növbəti">›</button>
-  <div class="sl-dots"><button class="on" aria-label="Slayd 1"></button><button aria-label="Slayd 2"></button><button aria-label="Slayd 3"></button></div>
-</section>
+        <button class="sl-arrow prev" aria-label="Əvvəlki">‹</button>
+    <button class="sl-arrow next" aria-label="Növbəti">›</button>
+    <div class="sl-dots"><button class="on" aria-label="Slayd 1"></button><button class="" aria-label="Slayd 2"></button><button class="" aria-label="Slayd 3"></button></div>
+  </section>
 
 <div class="wrap">
   <div class="trust">
-    <div><b>55–95</b><span>gün çatdırılma</span></div>
-    <div><b>500+</b><span>məmnun müştəri</span></div>
-    <div><b>100%</b><span>sığorta təminatı</span></div>
-    <div><b>4</b><span>ABŞ limanı</span></div>
-  </div>
+          <div><b>55-95</b><span>gün çatdırılma</span></div>
+          <div><b>500+</b><span>məmnun müştəri</span></div>
+          <div><b>100%</b><span>sığorta təminatı</span></div>
+          <div><b>4</b><span>ABŞ limanı</span></div>
+      </div>
 </div>
 
 <section class="section" id="services">
@@ -493,11 +97,35 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <h2>Hərracdan qapınıza qədər bir şirkət</h2>
     </div>
     <div class="services">
-      <article class="svc"><div class="svc-img"><img src="img/svc-auction.jpg" alt="Hərracdan alış" loading="lazy"></div><div class="svc-body"><span class="svc-n">01</span><h3>Hərracdan alış</h3><p>Copart və IAAI-da maşını yoxlayırıq, sizin adınıza təklif veririk və ödənişi edirik.</p></div></article>
-      <article class="svc"><div class="svc-img"><img src="img/svc-truck.jpg" alt="ABŞ daxilində daşınma" loading="lazy"></div><div class="svc-body"><span class="svc-n">02</span><h3>ABŞ daxilində daşınma</h3><p>Avtovozlarla maşını hərrac meydançasından ən yaxın limana çatdırırıq.</p></div></article>
-      <article class="svc"><div class="svc-img"><img src="img/svc-port.jpg" alt="Okean daşıması" loading="lazy"></div><div class="svc-body"><span class="svc-n">03</span><h3>Okean daşıması</h3><p>Konteynerlə Nyu-Cersi, Savanna, Hyuston və Los-Ancelesdən Poti limanına.</p></div></article>
-      <article class="svc"><div class="svc-img"><img src="img/svc-delivery.jpg" alt="Gömrük və çatdırılma" loading="lazy"></div><div class="svc-body"><span class="svc-n">04</span><h3>Gömrük və çatdırılma</h3><p>Poti–Bakı daşınması, gömrük rəsmiləşdirilməsi və maşının sizə təhvili.</p></div></article>
-    </div>
+              <article class="svc">
+          <div class="svc-img"><img src="assets/img/svc-auction.jpg" alt="Hərracdan alış" loading="lazy"></div>          <div class="svc-body">
+            <span class="svc-n">01</span>
+            <h3>Hərracdan alış</h3>
+            <p>Copart və IAAI-da maşını yoxlayırıq, sizin adınıza təklif veririk və ödənişi edirik.</p>
+          </div>
+        </article>
+              <article class="svc">
+          <div class="svc-img"><img src="assets/img/svc-truck.jpg" alt="ABŞ daxilində daşınma" loading="lazy"></div>          <div class="svc-body">
+            <span class="svc-n">02</span>
+            <h3>ABŞ daxilində daşınma</h3>
+            <p>Avtovozlarla maşını hərrac meydançasından ən yaxın limana çatdırırıq.</p>
+          </div>
+        </article>
+              <article class="svc">
+          <div class="svc-img"><img src="assets/img/svc-port.jpg" alt="Okean daşıması" loading="lazy"></div>          <div class="svc-body">
+            <span class="svc-n">03</span>
+            <h3>Okean daşıması</h3>
+            <p>Konteynerlə Nyu-Cersi, Savanna, Hyuston və Los-Ancelesdən Poti limanına.</p>
+          </div>
+        </article>
+              <article class="svc">
+          <div class="svc-img"><img src="assets/img/svc-delivery.jpg" alt="Gömrük və çatdırılma" loading="lazy"></div>          <div class="svc-body">
+            <span class="svc-n">04</span>
+            <h3>Gömrük və çatdırılma</h3>
+            <p>Poti-Bakı daşınması, gömrük rəsmiləşdirilməsi və maşının sizə təhvili.</p>
+          </div>
+        </article>
+          </div>
   </div>
 </section>
 
@@ -506,27 +134,53 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="section-head">
       <span class="eyebrow dark">Onlayn kalkulyator</span>
       <h2>Daşınma qiymətini hesablayın</h2>
-      <p class="updated">● Qiymətlər <b id="updatedAt">28.11.2026 18:40</b> tarixində yenilənib</p>
+      <p class="updated">● Qiymətlər <b>04.12.2026 23:20</b> tarixində yenilənib</p>
     </div>
+
     <div class="calc">
       <form class="card calc-form" id="shipForm" autocomplete="off">
         <div class="row2">
           <label>Hərrac
-            <select name="auction" id="fAuction" required><option value="1">Copart</option><option value="2">IAAI</option></select>
+            <select name="auction" required>
+              <option value="1">Copart</option><option value="2">IAAI</option>            </select>
           </label>
           <label>Nəqliyyat növü
-            <select name="type" id="fType"><option value="1">Sedan / Hetçbek</option><option value="2" selected>Krossover / SUV</option><option value="3">Böyük SUV / Pikap</option><option value="4">Motosiklet</option></select>
+            <select name="type">
+              <option value="1">Sedan / Hetçbek</option><option value="2">Krossover / SUV</option><option value="3">Böyük SUV / Pikap</option><option value="4">Motosiklet</option>            </select>
           </label>
         </div>
         <label>Maşının qiyməti (hərrac, $)
-          <input type="number" name="price" id="fPrice" min="0" step="50" placeholder="məs. 8000" inputmode="numeric" value="8000">
+          <input type="number" name="price" min="0" step="50" placeholder="məs. 8000" inputmode="numeric">
         </label>
         <label>Maşının yeri (ştat, şəhər)
           <input type="search" id="locSearch" placeholder="Axtar: Texas, Dallas..." class="loc-search">
-          <select name="location" id="locSelect" required><option value="">— Yer seçin —</option></select>
+          <select name="location" id="locSelect" required>
+            <option value="">- Yer seçin -</option>
+                          <optgroup label="California">
+                <option value="14">Los Angeles, California</option><option value="16">Sacramento, California</option><option value="15">San Diego, California</option>              </optgroup>
+                          <optgroup label="Florida">
+                <option value="7">Miami, Florida</option><option value="8">Orlando, Florida</option>              </optgroup>
+                          <optgroup label="Georgia">
+                <option value="6">Atlanta, Georgia</option>              </optgroup>
+                          <optgroup label="Illinois">
+                <option value="13">Chicago, Illinois</option>              </optgroup>
+                          <optgroup label="Massachusetts">
+                <option value="5">Boston, Massachusetts</option>              </optgroup>
+                          <optgroup label="New Jersey">
+                <option value="2">Avenel, New Jersey</option><option value="1">Trenton, New Jersey</option>              </optgroup>
+                          <optgroup label="New York">
+                <option value="3">Long Island, New York</option>              </optgroup>
+                          <optgroup label="North Carolina">
+                <option value="9">Raleigh, North Carolina</option>              </optgroup>
+                          <optgroup label="Pennsylvania">
+                <option value="4">Philadelphia, Pennsylvania</option>              </optgroup>
+                          <optgroup label="Texas">
+                <option value="12">Austin, Texas</option><option value="11">Dallas, Texas</option><option value="10">Houston, Texas</option>              </optgroup>
+                      </select>
         </label>
-        <p class="hint">Yeri tapmırsınız? <a href="https://wa.me/994554234456" target="_blank" rel="noopener">WhatsApp-da soruşun</a></p>
+        <p class="hint">Yeri tapmırsınız? <a href="https://wa.me/994554234456?text=Salam%2C%20bu%20yerd%C9%99n%20da%C5%9F%C4%B1nma%20qiym%C9%99ti%20laz%C4%B1md%C4%B1r%3A%20" target="_blank" rel="noopener">WhatsApp-da soruşun</a></p>
       </form>
+
       <div class="card calc-result" id="shipResult">
         <div class="empty">Hesablamaq üçün maşının yerini seçin</div>
         <div class="filled" hidden>
@@ -537,9 +191,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
             <h3>🔒 Qiyməti 3 günlük sabitlə</h3>
             <p>Qiymət dəyişsə belə, təsdiq kodunuzla bu məbləğ 3 gün qüvvədə qalır.</p>
             <form id="lockForm">
-              <input type="text" name="name" id="lName" placeholder="Adınız" maxlength="80" value="Elvin">
-              <input type="tel" name="phone" id="lPhone" placeholder="Telefon: 050 000 00 00" required maxlength="30" value="050 123 45 67">
-              <input type="text" name="website" id="lHp" class="hp" tabindex="-1" autocomplete="off">
+              <input type="text" name="name" placeholder="Adınız" maxlength="80">
+              <input type="tel" name="phone" placeholder="Telefon: 050 000 00 00" required maxlength="30">
+              <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">
               <button class="btn btn-brand" type="submit">Qiyməti sabitlə</button>
             </form>
             <div class="lock-ok" id="lockOk" hidden></div>
@@ -547,7 +201,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div>
       </div>
     </div>
-    <p class="disclaimer">Qiymətlər daşıma şirkətlərinin cari tariflərinə əsasən hesablanır və dəyişə bilər. "Qiyməti sabitlə" düyməsini basaraq qiyməti göstərilən müddətə təsbit edin.</p>
+    <p class="disclaimer">Qiymətlər daşıma şirkətlərinin cari tariflərinə əsasən hesablanır və dəyişə bilər. &quot;Qiyməti sabitlə&quot; düyməsini basaraq qiyməti göstərilən müddətə təsbit edin.</p>
   </div>
 </section>
 
@@ -559,28 +213,66 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <p>Limanlar: New Jersey · Savannah · Houston · Los Angeles</p>
     </div>
     <ol class="route">
-      <li><span class="route-dot">1</span><span class="route-days">1–3 gün</span><h3>Hərrac</h3><p>Maşın alınır, ödəniş edilir, sənədlər hazırlanır.</p></li>
-      <li><span class="route-dot">2</span><span class="route-days">5–14 gün</span><h3>ABŞ limanına</h3><p>Avtovozla hərrac meydançasından limana.</p></li>
-      <li><span class="route-dot">3</span><span class="route-days">35–55 gün</span><h3>Okean → Poti</h3><p>Konteynerlə Atlantik və Aralıq dənizi üzərindən.</p></li>
-      <li><span class="route-dot">4</span><span class="route-days">3–7 gün</span><h3>Poti → Bakı</h3><p>Gürcüstandan Azərbaycana quru yolla.</p></li>
-      <li><span class="route-dot">5</span><span class="route-days">2–5 gün</span><h3>Gömrük və təhvil</h3><p>Rəsmiləşdirmə və maşının sizə təhvili.</p></li>
-    </ol>
+              <li>
+          <span class="route-dot">1</span>
+          <span class="route-days">1-3 gün</span>
+          <h3>Hərrac</h3>
+          <p>Maşın alınır, ödəniş edilir, sənədlər hazırlanır.</p>
+        </li>
+              <li>
+          <span class="route-dot">2</span>
+          <span class="route-days">5-14 gün</span>
+          <h3>ABŞ limanına</h3>
+          <p>Avtovozla hərrac meydançasından limana.</p>
+        </li>
+              <li>
+          <span class="route-dot">3</span>
+          <span class="route-days">35-55 gün</span>
+          <h3>Okean → Poti</h3>
+          <p>Konteynerlə Atlantik və Aralıq dənizi üzərindən.</p>
+        </li>
+              <li>
+          <span class="route-dot">4</span>
+          <span class="route-days">3-7 gün</span>
+          <h3>Poti → Bakı</h3>
+          <p>Gürcüstandan Azərbaycana quru yolla.</p>
+        </li>
+              <li>
+          <span class="route-dot">5</span>
+          <span class="route-days">2-5 gün</span>
+          <h3>Gömrük və təhvil</h3>
+          <p>Rəsmiləşdirmə və maşının sizə təhvili.</p>
+        </li>
+          </ol>
   </div>
 </section>
 
 <section class="section" id="why">
   <div class="wrap about">
-    <div class="about-img"><img src="img/slide-2.jpg" alt="" loading="lazy"><div class="about-badge"><b>55–95</b><span>gün çatdırılma</span></div></div>
-    <div class="about-text">
+    <div class="about-img"><img src="assets/img/slide-2.jpg" alt="" loading="lazy"><div class="about-badge"><b>55-95</b><span>gün çatdırılma</span></div></div>    <div class="about-text">
       <span class="eyebrow dark">Niyə IAAI.az</span>
       <h2>Amerikadan avtomobil gətirmədə etibarlı tərəfdaşınız</h2>
       <p class="lead">IAAI.az ABŞ hərraclarından Azərbaycana avtomobil gətirmə ilə məşğuldur. Maşının seçimindən gömrük rəsmiləşdirilməsinə qədər bütün prosesi bir yerdə idarə edirik, hər mərhələdə sizi məlumatlandırırıq.</p>
       <div class="feats">
-        <div class="feat"><span class="f-icon">🚗</span><div><h3>Hərraclar</h3><p>Birbaşa Copart və IAAI hərraclarından seçim, geniş çeşid.</p></div></div>
-        <div class="feat"><span class="f-icon">💰</span><div><h3>Şəffaf qiymət</h3><p>Gizli ödəniş yoxdur, qiymət əvvəlcədən təsbit olunur.</p></div></div>
-        <div class="feat"><span class="f-icon">📋</span><div><h3>Gömrük</h3><p>Sənədlər öncədən hazırlanır, rəsmiləşdirmədə köməklik.</p></div></div>
-        <div class="feat"><span class="f-icon">🔒</span><div><h3>Sığorta</h3><p>Daşınma boyunca tam sığorta təminatı.</p></div></div>
-      </div>
+                  <div class="feat">
+            <span class="f-icon">🚗</span>            <div><h3>Hərraclar</h3><p>Birbaşa Copart və IAAI hərraclarından avtomobil seçimi. Geniş çeşid və əlverişli qiymətlər.</p></div>
+          </div>
+                  <div class="feat">
+            <span class="f-icon">💰</span>            <div><h3>Şəffaf qiymət</h3><p>Heç bir gizli ödəniş yoxdur. Bütün xərclər əvvəlcədən məlumdur və qiymət təsbit olunur.</p></div>
+          </div>
+                  <div class="feat">
+            <span class="f-icon">🌍</span>            <div><h3>Tam xidmət</h3><p>Hərracdan tutmuş qapınıza qədər bütün prosesi biz idarə edirik.</p></div>
+          </div>
+                  <div class="feat">
+            <span class="f-icon">📋</span>            <div><h3>Gömrük rəsmiləşdirilməsi</h3><p>Bütün lazımi sənədlər öncədən təqdim olunur, gömrük prosedurlarında köməklik edirik.</p></div>
+          </div>
+                  <div class="feat">
+            <span class="f-icon">⚡</span>            <div><h3>Sürətli çatdırılma</h3><p>55-95 gün ərzində avtomobiliniz Azərbaycanda olacaq.</p></div>
+          </div>
+                  <div class="feat">
+            <span class="f-icon">🔒</span>            <div><h3>Təhlükəsizlik</h3><p>İllərin təcrübəsi və yüzlərlə məmnun müştəri. Tam sığorta təminatı.</p></div>
+          </div>
+              </div>
     </div>
   </div>
 </section>
@@ -595,15 +287,25 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="calc">
       <form class="card calc-form" id="customsForm">
         <label>Maşının dəyəri + daşınma (USD)
-          <input type="number" name="value" id="cValue" min="0" step="100" placeholder="məs. 11000" inputmode="numeric">
+          <input type="number" name="value" min="0" step="100" placeholder="məs. 11000" inputmode="numeric">
           <small>Yuxarıdakı kalkulyatordan avtomatik dolur</small>
         </label>
         <div class="row2">
-          <label>Mühərrik həcmi (sm³)<input type="number" name="cc" id="cCc" min="0" step="100" placeholder="2000" inputmode="numeric" value="2500"></label>
-          <label>İstehsal ili<select name="year" id="cYear"></select></label>
+          <label>Mühərrik həcmi (sm³)
+            <input type="number" name="cc" min="0" step="100" placeholder="2000" inputmode="numeric">
+          </label>
+          <label>İstehsal ili
+            <select name="year">
+              <option>2027</option><option>2026</option><option>2025</option><option>2024</option><option selected>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option>            </select>
+          </label>
         </div>
         <label>Yanacaq növü
-          <select name="fuel" id="cFuel"><option value="petrol">Benzin</option><option value="diesel">Dizel</option><option value="hybrid">Hibrid</option><option value="electric">Elektrik</option></select>
+          <select name="fuel">
+            <option value="petrol">Benzin</option>
+            <option value="diesel">Dizel</option>
+            <option value="hybrid">Hibrid</option>
+            <option value="electric">Elektrik</option>
+          </select>
         </label>
       </form>
       <div class="card calc-result">
@@ -621,25 +323,27 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div>
 </section>
 
+
+
 <section class="section" id="faq">
   <div class="wrap narrow">
     <div class="section-head"><span class="eyebrow dark">Suallar</span><h2>Tez-tez verilən suallar</h2></div>
-    <details class="faq" open><summary>Daşıma qiymətləri niyə dəyişir?</summary><div>Okean və quru daşıma tarifləri yanacaq qiyməti və mövsümə görə dəyişir. Saytdakı qiymətlər hər dəyişiklikdə yenilənir. Hesabladığınız qiyməti "Qiyməti sabitlə" ilə təsbit etsəniz, göstərilən müddət ərzində həmin qiymət sizin üçün qüvvədə qalır.</div></details>
-    <details class="faq"><summary>Maşın neçə günə gəlir?</summary><div>Adətən 55–95 gün. Müddət ştatdan, limandan və gəmi qrafikindən asılıdır.</div></details>
-    <details class="faq"><summary>Ödəniş necə aparılır?</summary><div>Hərrac qiyməti və haqqı alışdan sonra, daşıma xərcləri isə mərhələlərlə ödənilir. Bütün ödənişlər müqavilə əsasında aparılır.</div></details>
-    <details class="faq"><summary>Gömrük xərcini siz ödəyirsiniz?</summary><div>Gömrük rüsumları alıcı tərəfindən ödənilir. Kalkulyatorumuz təxmini məbləği göstərir, rəsmiləşdirmədə isə köməklik edirik.</div></details>
-  </div>
+          <details class="faq" open><summary>Daşıma qiymətləri niyə dəyişir?</summary><div>Okean və quru daşıma tarifləri yanacaq qiyməti və mövsümə görə dəyişir. Saytdakı qiymətlər hər dəyişiklikdə yenilənir. Hesabladığınız qiyməti &quot;Qiyməti sabitlə&quot; ilə təsbit etsəniz, göstərilən müddət ərzində həmin qiymət sizin üçün qüvvədə qalır.</div></details>
+          <details class="faq"><summary>Maşın neçə günə gəlir?</summary><div>Adətən 55-95 gün. Müddət ştatdan, limandan və gəmi qrafikindən asılıdır.</div></details>
+          <details class="faq"><summary>Ödəniş necə aparılır?</summary><div>Hərrac qiyməti və haqqı alışdan sonra, daşıma xərcləri isə mərhələlərlə ödənilir. Bütün ödənişlər müqavilə əsasında aparılır.</div></details>
+          <details class="faq"><summary>Gömrük xərcini siz ödəyirsiniz?</summary><div>Gömrük rüsumları alıcı tərəfindən ödənilir. Kalkulyatorumuz təxmini məbləği göstərir, rəsmiləşdirmədə isə köməklik edirik.</div></details>
+      </div>
 </section>
 
-<section class="cta-band" style="--cta-img:url('img/slide-3.jpg')">
+<section class="cta-band" style="--cta-img:url('assets/img/slide-3.jpg')">
   <div class="wrap cta-in">
     <div>
       <h2>Maşınınızı bu gün sifariş edin</h2>
       <p>Lotun linkini göndərin, ümumi xərci və çatdırılma müddətini 15 dəqiqəyə hesablayaq.</p>
     </div>
     <div class="cta-actions">
-      <a href="https://wa.me/994554234456?text=Salam" class="btn btn-wa btn-lg" target="_blank" rel="noopener">WhatsApp-a yaz</a>
-      <span class="btn btn-ghost btn-lg">+994 55 423 44 56</span>
+      <a href="https://wa.me/994554234456?text=Salam%2C%20bu%20lot%20%C3%BC%C3%A7%C3%BCn%20qiym%C9%99t%20laz%C4%B1md%C4%B1r%3A%20" class="btn btn-wa btn-lg" target="_blank" rel="noopener">WhatsApp-a yaz</a>
+      <a href="tel:+994554234456" class="btn btn-ghost btn-lg">+994 55 423 44 56</a>
     </div>
   </div>
 </section>
@@ -647,805 +351,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <footer class="foot" id="contact">
   <div class="wrap foot-grid">
     <div>
-      <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M3 20h2l3-7h12l4 7h5v5h-3a3 3 0 0 1-6 0H12a3 3 0 0 1-6 0H3z" fill="currentColor"/></svg></span><span class="logo-text"><b>IAAI.az</b><small>Auto Logistics</small></span></a>
+      <a href="#top" class="logo"><span class="logo-text">IAAI<span>.az</span></span></a>
       <p class="foot-about">Copart və IAAI hərraclarından Azərbaycana avtomobil gətirmə. Şəffaf qiymət, onlayn kalkulyator, tam xidmət.</p>
-      <div class="socials"><a href="https://wa.me/994554234456" target="_blank" rel="noopener">WhatsApp</a></div>
-    </div>
+          </div>
     <div>
       <h4>Menyu</h4>
-      <a href="#services">Xidmətlər</a><a href="#calculator">Daşınma kalkulyatoru</a><a href="#customs">Gömrük kalkulyatoru</a><a href="#route">Marşrut</a>
+      <a href="#services">Xidmətlər</a><a href="#calculator">Daşınma kalkulyatoru</a><a href="#customs">Gömrük kalkulyatoru</a><a href="#route">Marşrut</a><a href="quote.php">Qiymət təsdiqini yoxla</a>
     </div>
     <div>
       <h4>Əlaqə</h4>
-      <span>📞 +994 55 423 44 56</span>
-      <a href="https://wa.me/994554234456" target="_blank" rel="noopener">💬 WhatsApp</a>
-      <span>✉ info@iaai.az</span>
+      <a href="tel:+994554234456">📞 +994 55 423 44 56</a>
+      <a href="https://wa.me/994554234456" target="_blank" rel="noopener">💬 WhatsApp</a>      <a href="mailto:info@iaai.az">✉ info@iaai.az</a>
       <span>📍 Bakı, Azərbaycan</span>
-      <span>🕘 B.e – Şənbə, 10:00 – 19:00</span>
-    </div>
+      <span>🕘 B.e.-Şənbə, 10:00-19:00</span>    </div>
   </div>
-  <div class="foot-bottom"><div class="wrap">© 2026 IAAI.az — Bütün hüquqlar qorunur</div></div>
+    <div class="foot-bottom"><div class="wrap"><span>© 2026 IAAI.az | Bütün hüquqlar qorunur</span><span class="sby">website by <a href="https://sentri.az/" target="_blank" rel="noopener"><i aria-hidden="true"></i>Sentri</a></span></div></div>
 </footer>
+
 <a class="wa-float" href="https://wa.me/994554234456?text=Salam" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-4 1 1.1-3.9-.3-.4C5.6 19.9 5 18 5 16 5 9.9 9.9 5 16 5s11 4.9 11 11-4.9 10.7-11 10.7zm6-8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
-</div>
 
-<!-- ================= QUOTE CHECK (quote.php without code) ================= -->
-<div class="site view qview" id="viewCheck" hidden>
-  <div class="wrap narrow">
-    <a href="#top" class="logo quote-logo"><span class="logo-text"><b>← IAAI.az</b></span></a>
-    <div class="card">
-      <h1>Qiymət təsdiqini yoxla</h1>
-      <form class="calc-form" id="checkForm">
-        <label>Təsdiq kodu <input id="checkCode" placeholder="IA-XXXXXX" required></label>
-        <button class="btn btn-brand">Yoxla</button>
-      </form>
-      <p class="err" id="checkErr" hidden>Bu kodla təsdiq tapılmadı. Əvvəlcə kalkulyatorda qiyməti sabitləyin.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ================= QUOTE PAGE (quote.php) ================= -->
-<div class="site view qview" id="viewQuote" hidden>
-  <div class="wrap narrow">
-    <a href="#calculator" class="logo quote-logo"><span class="logo-text"><b>← IAAI.az</b></span></a>
-    <div class="card quote-card" id="quoteCard"></div>
-  </div>
-</div>
-
-<!-- ================= ADMIN ================= -->
-<div class="adm view" id="viewAdmin" hidden>
-<aside class="side">
-  <div class="side-head"><a href="#admin">IAAI.az</a><small>Admin</small></div>
-  <div class="side-group">Əsas</div>
-  <a href="#admin" data-v="admin"><span>📊</span>Panel</a>
-  <a href="#admin-tesdiq" data-v="admin-tesdiq"><span>🧾</span>Təsdiqlənmiş qiymətlər</a>
-  <div class="side-group">Qiymətlər</div>
-  <a href="#admin-yerler" data-v="admin-yerler"><span>📍</span>Yerlər və quru daşıma</a>
-  <a href="#admin-limanlar" data-v="admin-limanlar"><span>🚢</span>Limanlar və okean</a>
-  <a href="#admin-haqlar" data-v="admin-haqlar"><span>🔨</span>Hərrac haqları</a>
-  <a href="#admin-tarixce" data-v="admin-tarixce"><span>🕓</span>Qiymət tarixçəsi</a>
-  <a href="#admin-gomruk" data-v="admin-gomruk"><span>🛃</span>Gömrük tarifləri</a>
-  <div class="side-group">Kontent</div>
-  <a href="#admin-slayder" data-v="admin-slayder"><span>🎞️</span>Slayder</a>
-  <a href="#admin-ustunluk" data-v="admin-ustunluk"><span>⭐</span>Üstünlüklər</a>
-  <a href="#admin-ustunluk" data-v="x1"><span>🚚</span>Xidmətlər</a>
-  <a href="#admin-ustunluk" data-v="x2"><span>🗺️</span>Marşrut mərhələləri</a>
-  <a href="#admin-ustunluk" data-v="x3"><span>❓</span>Suallar (FAQ)</a>
-  <a href="#admin-ustunluk" data-v="x4"><span>📞</span>Əlaqə</a>
-  <div class="side-group">Hesab</div>
-  <a href="#sayt"><span>↗</span>Sayta bax</a>
-</aside>
-<main class="main">
-  <header class="top">
-    <button class="burger" aria-label="Menyu" onclick="document.getElementById('viewAdmin').classList.toggle('side-open')">☰</button>
-    <h1 id="admTitle">Panel</h1>
-    <span class="who">admin</span>
-  </header>
-  <div class="demo-note">Önizləmə: buradakı dəyişikliklər yalnız bu səhifədə işləyir və saxlanmır. Real paneldə hər şey bazada saxlanılır.</div>
-  <div class="flash ok" id="admFlash" hidden></div>
-
-  <!-- Dashboard -->
-  <section class="aview" data-view="admin">
-    <div class="kpis">
-      <a class="kpi" href="#admin-tesdiq"><b id="kNew">2</b><span>Yeni müraciət</span></a>
-      <a class="kpi" href="#admin-tesdiq"><b id="kActive">3</b><span>Qüvvədə olan qiymət</span></a>
-      <div class="kpi"><b id="kMonth">41</b><span>Bu ay hesablanıb</span></div>
-      <a class="kpi" href="#admin-yerler"><b id="kLoc">16</b><span>Aktiv yer</span></a>
-    </div>
-    <div class="box">
-      <div class="box-head"><h2>Tez qiymət yeniləmə</h2><span class="muted">Son yenilənmə: <span id="admUpdated">28.11.2026 18:40</span></span></div>
-      <p class="muted">Okean daşıma qiyməti dəyişəndə yalnız buranı yeniləyin. Bütün yerlərin qiyməti avtomatik dəyişəcək.</p>
-      <form class="quick" id="quickForm"></form>
-    </div>
-    <div class="cols2">
-      <div class="box">
-        <div class="box-head"><h2>Son təsdiqlər</h2><a href="#admin-tesdiq">Hamısı →</a></div>
-        <div class="tbl-wrap"><table class="tbl" id="dashQuotes"></table></div>
-      </div>
-      <div class="box">
-        <div class="box-head"><h2>Son qiymət dəyişiklikləri</h2><a href="#admin-tarixce">Hamısı →</a></div>
-        <div class="tbl-wrap"><table class="tbl" id="dashLog"></table></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Locations -->
-  <section class="aview" data-view="admin-yerler" hidden>
-    <p class="muted">Quru daşıma = maşının olduğu yerdən ABŞ limanına qədər. Saytda göstərilən daşınma = quru + okean (limana görə) + Poti→Bakı + digər haqlar.</p>
-    <div class="cols2">
-      <form class="box" id="bulkForm">
-        <h2>Toplu qiymət dəyişikliyi</h2>
-        <div class="inline">
-          <select id="bPort"></select>
-          <input type="number" step="any" id="bAmount" placeholder="məs. 25 və ya -10" required>
-          <select id="bMode"><option value="fixed">$ əlavə et</option><option value="percent">% dəyiş</option></select>
-          <button class="btn btn-brand">Tətbiq et</button>
-        </div>
-        <small class="muted">Mənfi ədəd qiyməti azaldır. Nəticə $5-ə yuvarlaqlaşdırılır.</small>
-      </form>
-      <div class="box">
-        <h2>Excel / CSV</h2>
-        <p class="muted">Sütunlar: <code>state, city, port, land_price, active</code>. Mövcud yerlər yenilənir, yeniləri əlavə olunur.</p>
-        <div class="inline"><input type="file" id="csvFile" accept=".csv" disabled><button class="btn btn-brand" disabled>İmport et</button><button class="btn" disabled>⬇ Export (CSV)</button></div>
-      </div>
-    </div>
-    <div class="box">
-      <div class="inline filter"><input id="locFilter" placeholder="Axtar: ştat və ya şəhər"><span class="muted" id="locCount"></span></div>
-      <form id="gridForm">
-        <div class="tbl-wrap"><table class="tbl grid" id="locTable"></table></div>
-        <p class="muted">* Quru + okean + Poti→Bakı (hərrac haqqı, növ və xidmət haqqı daxil deyil).</p>
-        <div class="sticky-save"><button class="btn btn-brand">Dəyişiklikləri yadda saxla</button></div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Ports -->
-  <section class="aview" data-view="admin-limanlar" hidden>
-    <p class="muted">ABŞ limanından Poti limanına okean daşıma qiyməti. Hər yer bir limana bağlıdır.</p>
-    <div class="box">
-      <div class="box-head"><h2>4 qeyd</h2><span class="btn btn-brand btn-sm">+ Əlavə et</span></div>
-      <div class="tbl-wrap"><table class="tbl" id="portTable"></table></div>
-    </div>
-  </section>
-
-
-  <!-- Auction fees -->
-  <section class="aview" data-view="admin-haqlar" hidden>
-    <div class="tabs" id="feeTabs"></div>
-    <form class="box form wide" id="feeForm">
-      <div class="box-head"><h2 id="feeTitle">Copart</h2><a class="btn btn-sm" id="feeUrl" href="https://www.copart.com" target="_blank" rel="noopener">Rəsmi haqq səhifəsini aç ↗</a></div>
-      <p class="muted">Copart və IAAI saytları avtomatik oxumağa icazə vermir (bot-qoruma). Haqlar ildə 1–2 dəfə dəyişir. Dəyişəndə rəsmi səhifədəki cədvəli kopyalayıb aşağıya yapışdırın.</p>
-      <div class="grid-fields">
-        <label>Sabit haqlar, hər maşına ($)<input type="number" step="any" id="feeFixed"><small class="muted">Gate + sənəd (title) + ekoloji + xidmət haqqı cəmi</small></label>
-        <label>Son yoxlanılma tarixi<input type="date" id="feeDate"><small class="muted">Saytda "... tarixli cədvələ əsasən" kimi göstərilir</small></label>
-      </div>
-      <h2>Alıcı haqqı (Buyer fee)</h2>
-      <details class="paste"><summary>📋 Excel-dən və ya saytdan cədvəli yapışdır</summary>
-        <textarea id="feePaste" rows="6" placeholder="Hər sətirdə: dən  dək  haqq&#10;$0.00 - $49.99	$25.00&#10;$1,000.00 - $1,199.99	$375.00&#10;$15,000.00+	7.50%"></textarea>
-        <small class="muted">Doldursanız, cədvəl tam bununla əvəz olunacaq. Sınamaq üçün yuxarıdakı nümunəni yazın.</small>
-      </details>
-      <div class="tbl-wrap"><table class="tbl" id="feeBuyer"></table></div>
-      <h2>İnternet təklif haqqı</h2>
-      <div class="tbl-wrap"><table class="tbl" id="feeBid"></table></div>
-      <div class="sticky-save"><button class="btn btn-brand">Yadda saxla</button></div>
-    </form>
-    <div class="box">
-      <h2>Yoxlama</h2>
-      <div class="tbl-wrap"><table class="tbl" id="feeTest"></table></div>
-    </div>
-  </section>
-
-  <!-- Quotes -->
-  <section class="aview" data-view="admin-tesdiq" hidden>
-    <p class="muted">Müştəri saytda "Qiyməti sabitlə" basanda burada görünür. Müştəri başqa qiymət iddia edəndə kodu soruşun və buradan yoxlayın.</p>
-    <div class="box">
-      <div class="tbl-wrap"><table class="tbl" id="quoteTable"></table></div>
-    </div>
-  </section>
-
-  <!-- History -->
-  <section class="aview" data-view="admin-tarixce" hidden>
-    <p class="muted">Hər qiymət dəyişikliyi burada qeyd olunur. Müştəri "saytda başqa qiymət idi" deyəndə, hansı tarixdə hansı qiymətin olduğunu buradan yoxlaya bilərsiniz.</p>
-    <div class="box"><div class="tbl-wrap"><table class="tbl" id="logTable"></table></div></div>
-  </section>
-
-  <!-- Customs -->
-  <section class="aview" data-view="admin-gomruk" hidden>
-    <div class="flash warn">Gömrük qaydaları dəyişə bilər. Buradakı dərəcələri rəsmi mənbə (customs.gov.az) ilə yoxlayın.</div>
-    <div class="box form wide">
-      <h2>Ümumi</h2>
-      <div class="grid-fields">
-        <label>1 USD = ? AZN<input type="number" value="1.7" id="g1"></label>
-        <label>1 EUR = ? AZN<input type="number" value="1.95" id="g2"></label>
-        <label>ƏDV (%)<input type="number" value="18" id="g3"></label>
-        <label>"Yeni" rüsum cədvəli neçə yaşa qədər (il)<input type="number" value="3" id="g4"></label>
-        <label class="chk"><input type="checkbox" checked id="g5"> Elektrik maşınları rüsum, aksiz və ƏDV-dən azaddır</label>
-      </div>
-      <h2>Aksiz vergisi</h2>
-      <div class="tbl-wrap"><table class="tbl grid">
-        <tr><th>Həcm: dən (sm³)</th><th>Həcm: dək (sm³)</th><th>AZN, baza</th><th>AZN / sm³</th></tr>
-        <tr><td><input class="num" value="0" id="e1"></td><td><input class="num" value="2000" id="e2"></td><td><input class="num" value="0" id="e3"></td><td><input class="num" value="0.3" id="e4"></td></tr>
-        <tr><td><input class="num" value="2001" id="e5"></td><td><input class="num" value="3000" id="e6"></td><td><input class="num" value="600" id="e7"></td><td><input class="num" value="5" id="e8"></td></tr>
-        <tr><td><input class="num" value="3001" id="e9"></td><td><input class="num" value="4000" id="e10"></td><td><input class="num" value="5600" id="e11"></td><td><input class="num" value="13" id="e12"></td></tr>
-      </table></div>
-      <p class="muted">Gömrük rüsumu cədvəlləri (yeni və işlənmiş maşınlar) da eyni formada redaktə olunur.</p>
-    </div>
-  </section>
-
-  <!-- Features (content example) -->
-  <section class="aview" data-view="admin-ustunluk" hidden>
-    <div class="box">
-      <div class="box-head"><h2>6 qeyd</h2><span class="btn btn-brand btn-sm">+ Əlavə et</span></div>
-      <div class="tbl-wrap"><table class="tbl">
-        <tr><th>İkon</th><th>Başlıq</th><th>Şəkil</th><th>Aktiv</th><th></th></tr>
-        <tr><td>🚗</td><td>Hərraclar</td><td>—</td><td>✓</td><td class="row-actions"><span class="btn btn-sm">Redaktə</span><span class="btn btn-sm btn-del">Sil</span></td></tr>
-        <tr><td>💰</td><td>Şəffaf qiymət</td><td>—</td><td>✓</td><td class="row-actions"><span class="btn btn-sm">Redaktə</span><span class="btn btn-sm btn-del">Sil</span></td></tr>
-        <tr><td>🌍</td><td>Tam xidmət</td><td>—</td><td>✓</td><td class="row-actions"><span class="btn btn-sm">Redaktə</span><span class="btn btn-sm btn-del">Sil</span></td></tr>
-        <tr><td>📋</td><td>Gömrük rəsmiləşdirilməsi</td><td>—</td><td>✓</td><td class="row-actions"><span class="btn btn-sm">Redaktə</span><span class="btn btn-sm btn-del">Sil</span></td></tr>
-        <tr><td>⚡</td><td>Sürətli çatdırılma</td><td>—</td><td>✓</td><td class="row-actions"><span class="btn btn-sm">Redaktə</span><span class="btn btn-sm btn-del">Sil</span></td></tr>
-        <tr><td>🔒</td><td>Təhlükəsizlik</td><td>—</td><td>✓</td><td class="row-actions"><span class="btn btn-sm">Redaktə</span><span class="btn btn-sm btn-del">Sil</span></td></tr>
-      </table></div>
-    </div>
-    <p class="muted">"Necə işləyir", "Qalereya", "Rəylər" və "FAQ" bölmələri də eyni şəkildə idarə olunur: əlavə et, redaktə et, sil, sıranı dəyiş, şəkil yüklə.</p>
-  </section>
-
-  <!-- Slider (content example) -->
-  <section class="aview" data-view="admin-slayder" hidden>
-    <p class="muted">Ana səhifənin yuxarısında dəyişən şəkillər. Şəkil yükləyin, başlıq və düymə mətnini yazın, sıranı dəyişin.</p>
-    <form id="slideForm">
-      <div class="slide-admin" id="slideAdmin"></div>
-      <div class="box form">
-        <label>Saytın əsas rəngi<input type="color" id="hColor" value="#f26b1d"></label>
-        <div class="actions"><button class="btn btn-brand">Yadda saxla</button><span class="btn">+ Yeni slayd</span></div>
-      </div>
-    </form>
-    <p class="muted">Bu nümunədə mətni dəyişib "Yadda saxla" basın, sonra "Sayt"a keçin. Slayder dərhal yenilənəcək.</p>
-  </section>
-</main>
-</div>
-
-<script>window.CALC = {"auctions":[{"id":1,"name":"Copart","fee_fixed":130,"fee_percent":0,"checked_at":"2026-10-09","buyer":[{"from":0,"to":49.99,"fixed":25,"pct":0},{"from":50,"to":99.99,"fixed":45,"pct":0},{"from":100,"to":199.99,"fixed":80,"pct":0},{"from":200,"to":299.99,"fixed":130,"pct":0},{"from":300,"to":349.99,"fixed":137.5,"pct":0},{"from":350,"to":399.99,"fixed":145,"pct":0},{"from":400,"to":449.99,"fixed":175,"pct":0},{"from":450,"to":499.99,"fixed":185,"pct":0},{"from":500,"to":549.99,"fixed":205,"pct":0},{"from":550,"to":599.99,"fixed":210,"pct":0},{"from":600,"to":699.99,"fixed":240,"pct":0},{"from":700,"to":799.99,"fixed":270,"pct":0},{"from":800,"to":899.99,"fixed":295,"pct":0},{"from":900,"to":999.99,"fixed":320,"pct":0},{"from":1000,"to":1199.99,"fixed":375,"pct":0},{"from":1200,"to":1299.99,"fixed":395,"pct":0},{"from":1300,"to":1399.99,"fixed":410,"pct":0},{"from":1400,"to":1499.99,"fixed":430,"pct":0},{"from":1500,"to":1599.99,"fixed":445,"pct":0},{"from":1600,"to":1699.99,"fixed":465,"pct":0},{"from":1700,"to":1799.99,"fixed":485,"pct":0},{"from":1800,"to":1999.99,"fixed":510,"pct":0},{"from":2000,"to":2399.99,"fixed":535,"pct":0},{"from":2400,"to":2499.99,"fixed":570,"pct":0},{"from":2500,"to":2999.99,"fixed":610,"pct":0},{"from":3000,"to":3499.99,"fixed":655,"pct":0},{"from":3500,"to":3999.99,"fixed":705,"pct":0},{"from":4000,"to":4499.99,"fixed":725,"pct":0},{"from":4500,"to":4999.99,"fixed":750,"pct":0},{"from":5000,"to":5499.99,"fixed":775,"pct":0},{"from":5500,"to":5999.99,"fixed":800,"pct":0},{"from":6000,"to":6499.99,"fixed":825,"pct":0},{"from":6500,"to":6999.99,"fixed":845,"pct":0},{"from":7000,"to":7499.99,"fixed":880,"pct":0},{"from":7500,"to":7999.99,"fixed":900,"pct":0},{"from":8000,"to":8499.99,"fixed":925,"pct":0},{"from":8500,"to":9999.99,"fixed":945,"pct":0},{"from":10000,"to":14999.99,"fixed":1000,"pct":0},{"from":15000,"to":999999999,"fixed":0,"pct":7.5}],"bid":[{"from":0,"to":99.99,"fixed":0,"pct":0},{"from":100,"to":499.99,"fixed":50,"pct":0},{"from":500,"to":999.99,"fixed":65,"pct":0},{"from":1000,"to":1499.99,"fixed":85,"pct":0},{"from":1500,"to":1999.99,"fixed":95,"pct":0},{"from":2000,"to":3999.99,"fixed":110,"pct":0},{"from":4000,"to":5999.99,"fixed":125,"pct":0},{"from":6000,"to":7999.99,"fixed":145,"pct":0},{"from":8000,"to":999999999,"fixed":160,"pct":0}]},{"id":2,"name":"IAAI","fee_fixed":125,"fee_percent":0,"checked_at":"2026-10-09","buyer":[{"from":0,"to":49.99,"fixed":25,"pct":0},{"from":50,"to":99.99,"fixed":45,"pct":0},{"from":100,"to":199.99,"fixed":80,"pct":0},{"from":200,"to":299.99,"fixed":130,"pct":0},{"from":300,"to":349.99,"fixed":137.5,"pct":0},{"from":350,"to":399.99,"fixed":145,"pct":0},{"from":400,"to":449.99,"fixed":175,"pct":0},{"from":450,"to":499.99,"fixed":185,"pct":0},{"from":500,"to":549.99,"fixed":205,"pct":0},{"from":550,"to":599.99,"fixed":210,"pct":0},{"from":600,"to":699.99,"fixed":240,"pct":0},{"from":700,"to":799.99,"fixed":270,"pct":0},{"from":800,"to":899.99,"fixed":295,"pct":0},{"from":900,"to":999.99,"fixed":320,"pct":0},{"from":1000,"to":1199.99,"fixed":375,"pct":0},{"from":1200,"to":1299.99,"fixed":395,"pct":0},{"from":1300,"to":1399.99,"fixed":410,"pct":0},{"from":1400,"to":1499.99,"fixed":430,"pct":0},{"from":1500,"to":1599.99,"fixed":445,"pct":0},{"from":1600,"to":1699.99,"fixed":465,"pct":0},{"from":1700,"to":1799.99,"fixed":485,"pct":0},{"from":1800,"to":1999.99,"fixed":510,"pct":0},{"from":2000,"to":2399.99,"fixed":535,"pct":0},{"from":2400,"to":2499.99,"fixed":570,"pct":0},{"from":2500,"to":2999.99,"fixed":610,"pct":0},{"from":3000,"to":3499.99,"fixed":655,"pct":0},{"from":3500,"to":3999.99,"fixed":705,"pct":0},{"from":4000,"to":4499.99,"fixed":725,"pct":0},{"from":4500,"to":4999.99,"fixed":750,"pct":0},{"from":5000,"to":5499.99,"fixed":775,"pct":0},{"from":5500,"to":5999.99,"fixed":800,"pct":0},{"from":6000,"to":6499.99,"fixed":825,"pct":0},{"from":6500,"to":6999.99,"fixed":845,"pct":0},{"from":7000,"to":7499.99,"fixed":880,"pct":0},{"from":7500,"to":7999.99,"fixed":900,"pct":0},{"from":8000,"to":8499.99,"fixed":925,"pct":0},{"from":8500,"to":9999.99,"fixed":945,"pct":0},{"from":10000,"to":14999.99,"fixed":1000,"pct":0},{"from":15000,"to":999999999,"fixed":0,"pct":7.5}],"bid":[{"from":0,"to":99.99,"fixed":0,"pct":0},{"from":100,"to":499.99,"fixed":50,"pct":0},{"from":500,"to":999.99,"fixed":65,"pct":0},{"from":1000,"to":1499.99,"fixed":85,"pct":0},{"from":1500,"to":1999.99,"fixed":95,"pct":0},{"from":2000,"to":3999.99,"fixed":110,"pct":0},{"from":4000,"to":5999.99,"fixed":125,"pct":0},{"from":6000,"to":7999.99,"fixed":145,"pct":0},{"from":8000,"to":999999999,"fixed":160,"pct":0}]}],"ports":[{"id":1,"name":"New Jersey (NJ)","ocean_price":1150},{"id":2,"name":"Savannah (GA)","ocean_price":1100},{"id":3,"name":"Houston (TX)","ocean_price":1200},{"id":4,"name":"Los Angeles (CA)","ocean_price":1550}],"types":[{"id":1,"name":"Sedan / Hetçbek","surcharge":0},{"id":2,"name":"Krossover / SUV","surcharge":150},{"id":3,"name":"Böyük SUV / Pikap","surcharge":300},{"id":4,"name":"Motosiklet","surcharge":-400}],"locations":[{"id":1,"state":"New Jersey","city":"Trenton","port_id":1,"land_price":175},{"id":2,"state":"New Jersey","city":"Avenel","port_id":1,"land_price":150},{"id":3,"state":"New York","city":"Long Island","port_id":1,"land_price":250},{"id":4,"state":"Pennsylvania","city":"Philadelphia","port_id":1,"land_price":225},{"id":5,"state":"Massachusetts","city":"Boston","port_id":1,"land_price":325},{"id":6,"state":"Georgia","city":"Atlanta","port_id":2,"land_price":275},{"id":7,"state":"Florida","city":"Miami","port_id":2,"land_price":375},{"id":8,"state":"Florida","city":"Orlando","port_id":2,"land_price":325},{"id":9,"state":"North Carolina","city":"Raleigh","port_id":2,"land_price":325},{"id":10,"state":"Texas","city":"Houston","port_id":3,"land_price":150},{"id":11,"state":"Texas","city":"Dallas","port_id":3,"land_price":275},{"id":12,"state":"Texas","city":"Austin","port_id":3,"land_price":250},{"id":13,"state":"Illinois","city":"Chicago","port_id":1,"land_price":425},{"id":14,"state":"California","city":"Los Angeles","port_id":4,"land_price":175},{"id":15,"state":"California","city":"San Diego","port_id":4,"land_price":250},{"id":16,"state":"California","city":"Sacramento","port_id":4,"land_price":375}],"tiers":{"duty_new":[{"from":0,"to":1500,"base":0,"per_cc":0.4},{"from":1501,"to":3000,"base":0,"per_cc":0.7},{"from":3001,"to":99999,"base":0,"per_cc":1.2}],"duty_used":[{"from":0,"to":1500,"base":0,"per_cc":0.7},{"from":1501,"to":3000,"base":0,"per_cc":1.2},{"from":3001,"to":99999,"base":0,"per_cc":1.5}],"excise":[{"from":0,"to":2000,"base":0,"per_cc":0.3},{"from":2001,"to":3000,"base":600,"per_cc":5},{"from":3001,"to":4000,"base":5600,"per_cc":13},{"from":4001,"to":5000,"base":18600,"per_cc":35},{"from":5001,"to":99999,"base":53600,"per_cc":70}]},"cfg":{"poti_baku":450,"service_fee":300,"insurance_percent":0,"usd_azn":1.7,"eur_azn":1.95,"vat_percent":18,"new_car_max_age":3,"old_car_age":7,"old_car_excise_extra":0,"ev_exempt":1,"hybrid_discount":0,"customs_fixed_fee":0,"year":2026}}; window.WA = "994554234456";</script>
-<script>
-// Preview glue: build selects, stub the PHP endpoint, alert → toast
-(function () {
-  var D = window.CALC;
-  var sel = document.getElementById('locSelect'), groups = {};
-  D.locations.forEach(function (l) { (groups[l.state] = groups[l.state] || []).push(l); });
-  Object.keys(groups).sort().forEach(function (st) {
-    var g = document.createElement('optgroup'); g.label = st;
-    groups[st].forEach(function (l) { var o = document.createElement('option'); o.value = l.id; o.textContent = l.city + ', ' + st; g.appendChild(o); });
-    sel.appendChild(g);
-  });
-  sel.value = '11';
-  var ys = document.getElementById('cYear');
-  for (var y = 2027; y >= 2001; y--) { var o = document.createElement('option'); o.textContent = y; if (y === 2021) o.selected = true; ys.appendChild(o); }
-
-  var toast = document.getElementById('toast'), tt;
-  window.toast = function (m) { toast.textContent = m; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 3200); };
-  window.alert = window.toast;
-  window.QUOTES = [];
-
-  var realFetch = window.fetch;
-  window.fetch = function (url, opt) {
-    if (String(url).indexOf('api/quote.php') === -1) return realFetch.apply(this, arguments);
-    var f = opt.body, phone = (f.get('phone') || '').replace(/\D/g, '');
-    var res;
-    if (phone.length < 9) res = { ok: false, error: 'Telefon nömrəsini düzgün yazın' };
-    else {
-      var r = window.calcShippingPublic({ auction: f.get('auction'), location: f.get('location'), type: f.get('type'), price: f.get('price') });
-      var code = 'IA-' + Math.random().toString(36).toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 6).padEnd(6, '7');
-      var until = new Date(Date.now() + 3 * 864e5);
-      var vu = ('0' + until.getDate()).slice(-2) + '.' + ('0' + (until.getMonth() + 1)).slice(-2) + '.' + until.getFullYear();
-      window.QUOTES.unshift({ code: code, name: f.get('name') || '', phone: f.get('phone'), result: r, created: new Date(), valid_until: vu, status: 'new' });
-      res = { ok: true, code: code, shipping_total: r.shipping_total, valid_until: vu };
-      document.dispatchEvent(new Event('quotes-changed'));
-    }
-    return Promise.resolve({ json: function () { return Promise.resolve(res); } });
-  };
-})();
-</script>
-<script>
-// Mobile menu
-(function () {
-  var root = document.querySelector('[data-menu-root]') || document.body;
-  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
-  if (!burger || !menu) return;
-  burger.addEventListener('click', function () { root.classList.toggle('menu-open'); });
-  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') root.classList.remove('menu-open'); });
-})();
-
-// Hero slider
-(function () {
-  var slider = document.querySelector('.slider');
-  if (!slider) return;
-  var slides = slider.querySelectorAll('.slide'), dots = slider.querySelectorAll('.sl-dots button');
-  if (slides.length < 2) return;
-  var cur = 0, timer = null, DELAY = 6500;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(n) {
-    slides[cur].classList.remove('active'); slides[cur].setAttribute('aria-hidden', 'true');
-    if (dots[cur]) dots[cur].classList.remove('on');
-    cur = (n + slides.length) % slides.length;
-    slides[cur].classList.add('active'); slides[cur].setAttribute('aria-hidden', 'false');
-    if (dots[cur]) dots[cur].classList.add('on');
-    // lazy images: make sure the next one is loading
-    var nx = slides[(cur + 1) % slides.length].querySelector('img');
-    if (nx) nx.loading = 'eager';
-  }
-  function play() { if (reduce) return; stop(); timer = setInterval(function () { go(cur + 1); }, DELAY); }
-  function stop() { if (timer) clearInterval(timer); timer = null; }
-  slider.querySelector('.next').addEventListener('click', function () { go(cur + 1); play(); });
-  slider.querySelector('.prev').addEventListener('click', function () { go(cur - 1); play(); });
-  dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); play(); }); });
-  slider.addEventListener('mouseenter', stop);
-  slider.addEventListener('mouseleave', play);
-  // swipe
-  var x0 = null;
-  slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  slider.addEventListener('touchend', function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); play(); }
-    x0 = null;
-  });
-  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
-  play();
-})();
-
-// Calculators — logic mirrors inc/calc.php (keep both in sync)
-(function () {
-  var D = window.CALC;
-  if (!D) return;
-  var C = D.cfg;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var byId = function (rows, id) { id = +id; for (var i = 0; i < rows.length; i++) if (rows[i].id === id) return rows[i]; return null; };
-  var usd = function (n) { return (n < 0 ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US').replace(/,/g, ' '); };
-  var azn = function (n) { return Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' ₼'; };
-  var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
-
-  // ---------- Shipping ----------
-  var form = $('#shipForm');
-  var last = null;
-
-  function priceTier(list, price) {
-    list = list || [];
-    for (var i = 0; i < list.length; i++) if (price >= list[i].from && price < list[i].to + 0.01) return list[i];
-    return null;
-  }
-
-  function calcShipping(inp) {
-    var a = byId(D.auctions, inp.auction), loc = byId(D.locations, inp.location), t = byId(D.types, inp.type);
-    if (!a || !loc) return null;
-    var p = byId(D.ports, loc.port_id);
-    if (!p) return null;
-    var price = Math.max(0, +inp.price || 0);
-    var lines = [], ft;
-    if (price > 0) {
-      if ((ft = priceTier(a.buyer, price))) lines.push([a.name + ' alıcı haqqı', Math.round(ft.fixed + price * ft.pct / 100)]);
-      if ((ft = priceTier(a.bid, price)) && (ft.fixed || ft.pct)) lines.push([a.name + ' internet təklif haqqı', Math.round(ft.fixed + price * ft.pct / 100)]);
-      if (a.fee_percent > 0) lines.push([a.name + ' əlavə haqq (' + a.fee_percent + '%)', Math.round(price * a.fee_percent / 100)]);
-    }
-    if (a.fee_fixed > 0) lines.push([a.name + ' sabit haqlar (gate, sənəd)', a.fee_fixed]);
-    lines.push(['Quru daşıma: ' + loc.city + ', ' + loc.state + ' → ' + p.name, loc.land_price]);
-    lines.push(['Okean daşıması: ' + p.name + ' → Poti', p.ocean_price]);
-    lines.push(['Poti → Bakı', C.poti_baku]);
-    if (t && t.surcharge !== 0) lines.push(['Nəqliyyat növü: ' + t.name, t.surcharge]);
-    if (C.insurance_percent > 0) lines.push(['Sığorta (' + C.insurance_percent + '%)', Math.round(price * C.insurance_percent / 100)]);
-    if (C.service_fee > 0) lines.push(['Xidmət haqqı', C.service_fee]);
-    var ship = lines.reduce(function (s, l) { return s + l[1]; }, 0);
-    return { lines: lines, price: price, shipping_total: ship, total: price + ship, transport: loc.land_price + p.ocean_price + C.poti_baku };
-  }
-
-  window.calcShippingPublic = calcShipping;
-  function readShip() {
-    var f = new FormData(form);
-    return { auction: f.get('auction'), price: f.get('price'), type: f.get('type'), location: f.get('location') };
-  }
-
-  function renderShip() {
-    var r = calcShipping(readShip());
-    last = r;
-    var box = $('#shipResult');
-    $('.empty', box).hidden = !!r;
-    $('.filled', box).hidden = !r;
-    $('#lockOk').hidden = true;
-    $('#lockForm').hidden = false;
-    if (!r) return;
-    var a = byId(D.auctions, readShip().auction);
-    $('#shipLines').innerHTML = r.lines.map(function (l) {
-      return '<li><span>' + esc(l[0]) + '</span><b>' + usd(l[1]) + '</b></li>';
-    }).join('') +
-      (r.price > 0 ? '' : '<li class="note"><span>Hərrac alıcı haqqını görmək üçün maşının qiymətini yazın</span></li>') +
-      (a && a.checked_at && a.buyer && a.buyer.length ? '<li class="note"><span>' + esc(a.name) + ' haqları ' + esc(a.checked_at.split('-').reverse().join('.')) + ' tarixli rəsmi cədvələ əsasən</span></li>' : '');
-    $('#shipTotal').textContent = usd(r.shipping_total);
-    $('#grandTotal').textContent = r.price > 0 ? usd(r.total) : '—';
-    // feed customs calculator
-    var cv = $('#customsForm [name=value]');
-    if (r.price > 0 && (!cv.value || cv.dataset.auto === '1')) {
-      cv.value = Math.round(r.price + r.transport);
-      cv.dataset.auto = '1';
-      renderCustoms();
-    }
-  }
-
-  if (form) {
-    form.addEventListener('input', renderShip);
-    form.addEventListener('change', renderShip);
-
-    // location search filter
-    var search = $('#locSearch'), sel = $('#locSelect');
-    search.addEventListener('input', function () {
-      var q = search.value.trim().toLowerCase(), first = null;
-      sel.querySelectorAll('optgroup').forEach(function (g) {
-        var any = false;
-        g.querySelectorAll('option').forEach(function (o) {
-          var hit = !q || o.textContent.toLowerCase().indexOf(q) !== -1;
-          o.hidden = !hit; o.disabled = !hit;
-          if (hit) { any = true; if (!first) first = o; }
-        });
-        g.hidden = !any;
-      });
-      if (q && first) { sel.value = first.value; renderShip(); }
-    });
-
-    // lock the price
-    $('#lockForm').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      if (!last) return;
-      var btn = $('button', this), lf = new FormData(this), inp = readShip();
-      Object.keys(inp).forEach(function (k) { lf.append(k, inp[k] || ''); });
-      btn.disabled = true; btn.textContent = 'Göndərilir...';
-      fetch('api/quote.php', { method: 'POST', body: lf })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-          if (!res.ok) throw new Error(res.error || 'Xəta');
-          var url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'quote.php?c=' + res.code;
-          var msg = 'Salam! Qiymət təsdiq kodum: ' + res.code + ' (' + usd(res.shipping_total) + ' daşınma). ' + url;
-          $('#lockForm').hidden = true;
-          var ok = $('#lockOk');
-          ok.innerHTML = '<p>✅ Qiymət sabitləndi! Kodunuz: <b class="code">' + esc(res.code) + '</b></p>' +
-            '<p>Bu qiymət <b>' + esc(res.valid_until) + '</b> tarixinə qədər qüvvədədir.</p>' +
-            '<div class="lock-actions"><a class="btn btn-outline" href="quote.php?c=' + encodeURIComponent(res.code) + '" target="_blank">Təsdiqi aç</a>' +
-            (window.WA ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + window.WA + '?text=' + encodeURIComponent(msg) + '">WhatsApp-a göndər</a>' : '') + '</div>';
-          ok.hidden = false;
-        })
-        .catch(function (e) { alert(e.message); })
-        .then(function () { btn.disabled = false; btn.textContent = 'Qiyməti sabitlə'; });
-    });
-  }
-
-  // ---------- Customs ----------
-  var cf = $('#customsForm');
-  function tierFor(list, cc) { list = list || []; for (var i = 0; i < list.length; i++) if (cc >= list[i].from && cc <= list[i].to) return list[i]; return null; }
-
-  function calcCustoms(valueUsd, cc, year, fuel) {
-    var age = Math.max(0, C.year - year), valueAzn = valueUsd * C.usd_azn, duty = 0, excise = 0;
-    var dt = tierFor(D.tiers[age <= C.new_car_max_age ? 'duty_new' : 'duty_used'], cc);
-    if (dt) duty = dt.base * C.eur_azn + cc * dt.per_cc * C.eur_azn;
-    var et = tierFor(D.tiers.excise, cc);
-    if (et) excise = et.base + Math.max(0, cc - Math.max(0, et.from - 1)) * et.per_cc;
-    if (age > C.old_car_age && C.old_car_excise_extra > 0) excise *= 1 + C.old_car_excise_extra / 100;
-    if (fuel === 'hybrid' && C.hybrid_discount > 0) { duty *= 1 - C.hybrid_discount / 100; excise *= 1 - C.hybrid_discount / 100; }
-    var vat = (valueAzn + duty + excise) * C.vat_percent / 100;
-    if (fuel === 'electric' && C.ev_exempt) { duty = 0; excise = 0; vat = 0; }
-    var r = { duty: Math.round(duty), excise: Math.round(excise), vat: Math.round(vat), fixed: Math.round(C.customs_fixed_fee) };
-    r.total = r.duty + r.excise + r.vat + r.fixed;
-    return r;
-  }
-
-  function renderCustoms() {
-    var f = new FormData(cf);
-    var v = +f.get('value') || 0, cc = +f.get('cc') || 0;
-    var r = (v > 0 && cc > 0) ? calcCustoms(v, cc, +f.get('year'), f.get('fuel')) : { duty: 0, excise: 0, vat: 0, fixed: 0, total: 0 };
-    $('#cDuty').textContent = azn(r.duty);
-    $('#cExcise').textContent = azn(r.excise);
-    $('#cVat').textContent = azn(r.vat);
-    $('#cFixed').textContent = azn(r.fixed);
-    $('#cFixedRow').hidden = !r.fixed;
-    $('#cTotal').textContent = azn(r.total);
-  }
-
-  if (cf) {
-    cf.addEventListener('input', function (e) { if (e.target.name === 'value') e.target.dataset.auto = '0'; renderCustoms(); });
-    cf.addEventListener('change', renderCustoms);
-  }
-})();
-
-</script>
-<script>
-(function () {
-  var D = window.CALC, C = D.cfg;
-  var $ = function (s) { return document.querySelector(s); };
-  var usd = function (n) { return (n < 0 ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US').replace(/,/g, ' '); };
-  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
-  var pad = function (n) { return ('0' + n).slice(-2); };
-  var now = function () { var d = new Date(); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
-  var portById = function (id) { return D.ports.find(function (p) { return p.id === +id; }); };
-  var STATUS = { 'new': 'Yeni', contacted: 'Əlaqə saxlanıldı', won: 'Müştəri oldu', lost: 'İmtina' };
-  var badge = function (s) { return '<span class="st st-' + s + '">' + STATUS[s] + '</span>'; };
-
-  // Example data shown in admin (marked as examples)
-  var EXAMPLE_QUOTES = [
-    { code: 'IA-K7M2QX', name: 'Rəşad (nümunə)', phone: '055 234 56 78', total: 2725, created: '28.11.2026 15:12', valid_until: '01.12.2026', status: 'contacted' },
-    { code: 'IA-P4T9WD', name: 'Leyla (nümunə)', phone: '070 345 67 89', total: 2300, created: '27.11.2026 11:05', valid_until: '30.11.2026', status: 'new' },
-    { code: 'IA-B8N3HZ', name: 'Orxan (nümunə)', phone: '050 987 65 43', total: 2875, created: '22.11.2026 19:40', valid_until: '25.11.2026', status: 'won' },
-  ];
-  var LOG = [
-    { at: '28.11.2026 18:40', label: 'Okean: Houston (TX)', old: 1150, nw: 1200, who: 'admin' },
-    { at: '28.11.2026 18:40', label: 'Okean: Savannah (GA)', old: 1050, nw: 1100, who: 'admin' },
-    { at: '20.11.2026 10:15', label: 'Quru: Miami, Florida', old: 350, nw: 375, who: 'admin' },
-    { at: '12.11.2026 09:30', label: 'Poti → Bakı', old: 400, nw: 450, who: 'admin' },
-  ];
-
-  function refreshPublic() {
-    $('#shipForm').dispatchEvent(new Event('change'));
-  }
-  function stampUpdated() {
-    var t = now();
-    $('#updatedAt').textContent = t;
-    $('#admUpdated').textContent = t;
-  }
-  function logChange(label, old, nw) {
-    if (Math.round(old * 100) === Math.round(nw * 100)) return false;
-    LOG.unshift({ at: now(), label: label, old: old, nw: nw, who: 'admin' });
-    return true;
-  }
-  function flash(msg) {
-    var f = $('#admFlash'); f.textContent = msg; f.hidden = false;
-    clearTimeout(flash.t); flash.t = setTimeout(function () { f.hidden = true; }, 4000);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // ---------- Dashboard ----------
-  function renderQuick() {
-    var h = '';
-    D.ports.forEach(function (p) {
-      h += '<label>' + esc(p.name) + '<div class="inp-pre"><span>$</span><input type="number" step="1" id="q' + p.id + '" data-port="' + p.id + '" value="' + p.ocean_price + '"></div></label>';
-    });
-    h += '<label>Poti → Bakı<div class="inp-pre"><span>$</span><input type="number" step="1" id="qPoti" value="' + C.poti_baku + '"></div></label>';
-    h += '<button class="btn btn-brand">Yadda saxla</button>';
-    $('#quickForm').innerHTML = h;
-  }
-  $('#quickForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var changed = false;
-    this.querySelectorAll('[data-port]').forEach(function (inp) {
-      var p = portById(inp.dataset.port), v = +inp.value;
-      if (logChange('Okean: ' + p.name, p.ocean_price, v)) { p.ocean_price = v; changed = true; }
-    });
-    var pv = +$('#qPoti').value;
-    if (logChange('Poti → Bakı', C.poti_baku, pv)) { C.poti_baku = pv; changed = true; }
-    if (changed) stampUpdated();
-    renderAll(); refreshPublic();
-    flash(changed ? 'Qiymətlər yeniləndi. "Sayt" düyməsinə basıb kalkulyatorda yoxlayın.' : 'Dəyişiklik yoxdur.');
-  });
-
-  function allQuotes() {
-    return window.QUOTES.map(function (q) {
-      return { code: q.code, name: q.name, phone: q.phone, total: q.result.shipping_total, created: now(), valid_until: q.valid_until, status: q.status, live: true };
-    }).concat(EXAMPLE_QUOTES);
-  }
-  function quoteRows(list, full) {
-    var h = full ? '<tr><th>Kod</th><th>Tarix</th><th>Müştəri</th><th>Daşınma</th><th>Etibarlı</th><th>Status</th></tr>' : '<tr><th>Kod</th><th>Müştəri</th><th>Məbləğ</th><th>Status</th></tr>';
-    list.forEach(function (q) {
-      var code = q.live ? '<a href="#tesdiq" data-code="' + esc(q.code) + '"><b>' + esc(q.code) + '</b></a>' : '<b>' + esc(q.code) + '</b>';
-      h += full
-        ? '<tr><td>' + code + '</td><td class="nowrap">' + esc(q.created) + '</td><td>' + esc(q.name || '—') + '<br><small>' + esc(q.phone) + '</small></td><td>' + usd(q.total) + '</td><td class="nowrap">' + esc(q.valid_until) + '</td><td>' + badge(q.status) + '</td></tr>'
-        : '<tr><td>' + code + '</td><td>' + esc(q.name || '—') + '<br><small>' + esc(q.phone) + '</small></td><td>' + usd(q.total) + '</td><td>' + badge(q.status) + '</td></tr>';
-    });
-    return h;
-  }
-  function logRows(list) {
-    return list.map(function (l) {
-      return '<tr><td>' + esc(l.label) + '<br><small>' + esc(l.at) + '</small></td><td class="nowrap">' + usd(l.old) + ' → <b>' + usd(l.nw) + '</b></td></tr>';
-    }).join('');
-  }
-
-  // ---------- Locations ----------
-  function portOptions(sel, withAll) {
-    return (withAll ? '<option value="0">Bütün limanlar</option>' : '') + D.ports.map(function (p) {
-      return '<option value="' + p.id + '"' + (+sel === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>';
-    }).join('');
-  }
-  function renderLocations() {
-    var q = ($('#locFilter').value || '').toLowerCase();
-    var list = D.locations.filter(function (l) { return !q || (l.state + ' ' + l.city).toLowerCase().indexOf(q) !== -1; });
-    var h = '<tr><th>Ştat</th><th>Şəhər</th><th>Liman</th><th>Quru ($)</th><th>Saytda daşınma*</th></tr>';
-    list.forEach(function (l) {
-      var p = portById(l.port_id);
-      h += '<tr><td>' + esc(l.state) + '</td><td>' + esc(l.city) + '</td>' +
-        '<td><select id="lp' + l.id + '" data-lp="' + l.id + '">' + portOptions(l.port_id) + '</select></td>' +
-        '<td><input type="number" step="any" class="num" id="ll' + l.id + '" data-ll="' + l.id + '" value="' + l.land_price + '"></td>' +
-        '<td class="muted nowrap">' + usd(l.land_price + (p ? p.ocean_price : 0) + C.poti_baku) + '</td></tr>';
-    });
-    $('#locTable').innerHTML = h;
-    $('#locCount').textContent = list.length + ' yer';
-  }
-  $('#locFilter').addEventListener('input', renderLocations);
-  $('#gridForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var n = 0;
-    D.locations.forEach(function (l) {
-      var li = document.getElementById('ll' + l.id), pi = document.getElementById('lp' + l.id);
-      if (!li) return;
-      var v = +li.value, port = +pi.value;
-      if (v !== l.land_price || port !== l.port_id) {
-        logChange('Quru: ' + l.city + ', ' + l.state, l.land_price, v);
-        l.land_price = v; l.port_id = port; n++;
-      }
-    });
-    if (n) stampUpdated();
-    renderAll(); refreshPublic();
-    flash(n ? n + ' yer yeniləndi.' : 'Dəyişiklik yoxdur.');
-  });
-  $('#bulkForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var amt = +$('#bAmount').value, mode = $('#bMode').value, port = +$('#bPort').value, n = 0;
-    if (!amt) return;
-    D.locations.forEach(function (l) {
-      if (port && l.port_id !== port) return;
-      var v = mode === 'percent' ? l.land_price * (1 + amt / 100) : l.land_price + amt;
-      l.land_price = Math.max(0, Math.round(v / 5) * 5); n++;
-    });
-    LOG.unshift({ at: now(), label: 'Toplu: ' + (port ? portById(port).name : 'bütün yerlər') + ' (' + (amt > 0 ? '+' : '') + amt + (mode === 'percent' ? '%' : '$') + ')', old: 0, nw: 0, who: 'admin', bulk: true });
-    stampUpdated(); renderAll(); refreshPublic();
-    flash(n + ' yerin qiyməti dəyişdirildi.');
-  });
-
-  // ---------- Ports ----------
-  function renderPorts() {
-    var h = '<tr><th>Liman</th><th>Okean daşıması ($)</th><th>Aktiv</th><th></th></tr>';
-    D.ports.forEach(function (p) {
-      h += '<tr><td>' + esc(p.name) + '</td><td>' + usd(p.ocean_price) + '</td><td>✓</td><td class="row-actions"><a class="btn btn-sm" href="#admin">Redaktə</a></td></tr>';
-    });
-    $('#portTable').innerHTML = h;
-  }
-
-  function renderHistory() {
-    var h = '<tr><th>Tarix</th><th>Nə dəyişib</th><th>Köhnə</th><th>Yeni</th><th>Kim</th></tr>';
-    LOG.forEach(function (l) {
-      h += '<tr><td class="nowrap">' + esc(l.at) + '</td><td>' + esc(l.label) + '</td>' +
-        (l.bulk ? '<td colspan="2" class="muted">toplu dəyişiklik</td>' :
-          '<td class="nowrap">' + usd(l.old) + '</td><td class="nowrap"><b>' + usd(l.nw) + '</b> ' + (l.nw > l.old ? '<span class="up">▲</span>' : '<span class="down">▼</span>') + '</td>') +
-        '<td>' + l.who + '</td></tr>';
-    });
-    $('#logTable').innerHTML = h;
-  }
-
-  function renderAll() {
-    var qs = allQuotes();
-    renderQuick();
-    $('#dashQuotes').innerHTML = quoteRows(qs.slice(0, 6), false);
-    $('#dashLog').innerHTML = logRows(LOG.slice(0, 6));
-    $('#quoteTable').innerHTML = quoteRows(qs, true);
-    $('#kNew').textContent = qs.filter(function (q) { return q.status === 'new'; }).length;
-    $('#kActive').textContent = window.QUOTES.length + 2;
-    $('#kMonth').textContent = 41 + window.QUOTES.length;
-    $('#bPort').innerHTML = portOptions(0, true);
-    renderLocations(); renderPorts(); renderHistory();
-  }
-  document.addEventListener('quotes-changed', renderAll);
-
-  // ---------- Hero settings ----------
-  var slideEls = document.querySelectorAll('.slider .slide');
-  $('#slideAdmin').innerHTML = Array.prototype.map.call(slideEls, function (sl, i) {
-    return '<div class="sa-row"><img src="' + sl.querySelector('img').getAttribute('src') + '" alt="">' +
-      '<div><label>Başlıq<input id="saT' + i + '" value="' + esc(sl.querySelector('h1').textContent) + '"></label>' +
-      '<label>Alt mətn<textarea id="saB' + i + '" rows="2">' + esc(sl.querySelector('p').textContent) + '</textarea></label>' +
-      '<label>Düymə mətni<input id="saC' + i + '" value="' + esc(sl.querySelector('.btn-brand').textContent) + '"></label>' +
-      '<span class="muted">Sıra: ' + (i + 1) + ' · Aktiv ✓ · <a href="#admin-slayder">Şəkli dəyiş</a></span></div></div>';
-  }).join('');
-  $('#slideForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    slideEls.forEach(function (sl, i) {
-      sl.querySelector('h1').textContent = $('#saT' + i).value;
-      sl.querySelector('p').textContent = $('#saB' + i).value;
-      sl.querySelector('.btn-brand').textContent = $('#saC' + i).value;
-    });
-    document.documentElement.style.setProperty('--brand', $('#hColor').value);
-    flash('Yadda saxlanıldı. "Sayt" düyməsinə basıb baxın.');
-  });
-
-  // ---------- Quote check (quote.php without code) ----------
-  $('#checkForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var code = $('#checkCode').value.trim().toUpperCase();
-    var q = window.QUOTES.find(function (x) { return x.code === code; });
-    $('#checkErr').hidden = !!q;
-    if (q) { currentQuote = q; renderQuote(q); location.hash = 'tesdiq'; }
-  });
-
-  // ---------- Quote page (quote.php) ----------
-  var currentQuote = null;
-  function renderQuote(q) {
-    var r = q.result, h = '';
-    h += '<div class="quote-head"><div><small>Təsdiq kodu</small><h1>' + esc(q.code) + '</h1></div><span class="badge ok">Qüvvədədir</span></div>';
-    h += '<p class="muted">Tarix: ' + now() + ' · Etibarlıdır: <b>' + esc(q.valid_until) + '</b> tarixinə qədər' + (q.name ? ' · ' + esc(q.name) : '') + '</p>';
-    h += '<ul class="lines">' + r.lines.map(function (l) { return '<li><span>' + esc(l[0]) + '</span><b>' + usd(l[1]) + '</b></li>'; }).join('') + '</ul>';
-    h += '<div class="sum"><span>Daşınma cəmi</span><b>' + usd(r.shipping_total) + '</b></div>';
-    if (r.price > 0) h += '<div class="sum grand"><span>Maşınla birlikdə (' + usd(r.price) + ')</span><b>' + usd(r.total) + '</b></div>';
-    h += '<p class="hint">Bu məbləğ göstərilən tarixə qədər sizin üçün təsbit olunub. Admin paneldə qiyməti dəyişsəniz belə, bu səhifə dəyişmir. Müraciət edərkən təsdiq kodunu bildirin.</p>';
-    h += '<div class="lock-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/994554234456?text=' + encodeURIComponent('Salam! Qiymət təsdiq kodum: ' + q.code) + '">WhatsApp ilə əlaqə</a><span class="btn btn-outline">+994 55 423 44 56</span></div>';
-    $('#quoteCard').innerHTML = h;
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="quote.php"], a[data-code]');
-    if (!a) return;
-    e.preventDefault();
-    var code = a.dataset.code || decodeURIComponent((a.getAttribute('href').split('c=')[1] || ''));
-    currentQuote = window.QUOTES.find(function (q) { return q.code === code; });
-    if (!currentQuote) return;
-    renderQuote(currentQuote);
-    location.hash = 'tesdiq';
-  });
-
-
-  // ---------- Auction fees ----------
-  var feeAuction = D.auctions[0];
-  function tierFee(list, p) { for (var i = 0; i < list.length; i++) if (p >= list[i].from && p < list[i].to + 0.01) return Math.round(list[i].fixed + p * list[i].pct / 100); return 0; }
-  function tierRows(list) {
-    return '<tr><th>Qiymət: dən</th><th>Qiymət: dək</th><th>Haqq</th></tr>' + list.map(function (t) {
-      return '<tr><td>' + usd(t.from) + '</td><td>' + (t.to >= 999999999 ? 'və yuxarı' : usd(t.to)) + '</td><td><b>' + (t.pct ? t.pct + '%' : usd(t.fixed)) + '</b></td></tr>';
-    }).join('');
-  }
-  function renderFees() {
-    var a = feeAuction;
-    $('#feeTabs').innerHTML = D.auctions.map(function (x) { return '<a href="#admin-haqlar" data-fee="' + x.id + '" class="' + (x === a ? 'on' : '') + '">' + esc(x.name) + '</a>'; }).join('');
-    $('#feeTitle').textContent = a.name;
-    $('#feeUrl').href = a.name === 'IAAI' ? 'https://www.iaai.com/marketing/standard-iaa-non-licensed-buyer-fees' : 'https://www.copart.com/content/us/en/member-fees-us-non-licensed';
-    $('#feeFixed').value = a.fee_fixed;
-    $('#feeDate').value = a.checked_at;
-    $('#feeBuyer').innerHTML = tierRows(a.buyer);
-    $('#feeBid').innerHTML = tierRows(a.bid);
-    $('#feeTest').innerHTML = '<tr><th>Maşın qiyməti</th><th>Alıcı haqqı</th><th>İnternet haqqı</th><th>Sabit</th><th>Cəmi haqq</th></tr>' + [1000, 3000, 5000, 8000, 12000, 20000].map(function (p) {
-      var b = tierFee(a.buyer, p), v = tierFee(a.bid, p);
-      return '<tr><td>' + usd(p) + '</td><td>' + usd(b) + '</td><td>' + usd(v) + '</td><td>' + usd(a.fee_fixed) + '</td><td><b>' + usd(b + v + a.fee_fixed) + '</b></td></tr>';
-    }).join('');
-  }
-  $('#feeTabs').addEventListener('click', function (e) {
-    var t = e.target.closest('[data-fee]'); if (!t) return;
-    e.preventDefault(); feeAuction = D.auctions.find(function (x) { return x.id === +t.dataset.fee; }); renderFees();
-  });
-  function parsePasted(text) {
-    var rows = [];
-    text.split(/\r?\n/).forEach(function (line) {
-      var m = line.match(/\d[\d,]*(?:\.\d+)?/g); if (!m) return;
-      var n = m.map(function (x) { return +x.replace(/,/g, ''); }), pct = line.indexOf('%') !== -1, r;
-      if (n.length >= 3) r = { from: n[0], to: n[1], fee: n[n.length - 1] };
-      else if (n.length === 2) r = { from: n[0], to: 999999999, fee: n[1] };
-      else return;
-      rows.push({ from: r.from, to: r.to, fixed: pct ? 0 : r.fee, pct: pct ? r.fee : 0 });
-    });
-    return rows;
-  }
-  $('#feeForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var a = feeAuction, pasted = $('#feePaste').value.trim();
-    if (pasted) {
-      var rows = parsePasted(pasted);
-      if (!rows.length) { flash('Yapışdırılan cədvəl oxunmadı. Hər sətirdə: dən, dək, haqq.'); return; }
-      a.buyer = rows; $('#feePaste').value = '';
-    }
-    logChange(a.name + ': sabit haqlar', a.fee_fixed, +$('#feeFixed').value);
-    a.fee_fixed = +$('#feeFixed').value; a.checked_at = $('#feeDate').value || a.checked_at;
-    stampUpdated(); renderAll(); renderFees(); refreshPublic();
-    flash(a.name + ' haqları yadda saxlanıldı' + (pasted ? ' (' + a.buyer.length + ' pillə)' : '') + '. Saytdakı kalkulyatorda yoxlayın.');
-  });
-
-  // ---------- Routing ----------
-  var TITLES = { 'admin': 'Panel', 'admin-yerler': 'Yerlər və quru daşıma', 'admin-limanlar': 'Limanlar və okean daşıması', 'admin-tesdiq': 'Təsdiqlənmiş qiymətlər', 'admin-tarixce': 'Qiymət tarixçəsi', 'admin-gomruk': 'Gömrük tarifləri', 'admin-ustunluk': 'Üstünlüklər', 'admin-slayder': 'Slayder', 'admin-haqlar': 'Hərrac haqları' };
-  function route() {
-    var h = location.hash.slice(1);
-    var isAdmin = h.indexOf('admin') === 0, isQuote = h === 'tesdiq' && currentQuote, isCheck = h === 'qiymet-yoxla';
-    $('#viewSite').hidden = isAdmin || isQuote || isCheck;
-    $('#viewAdmin').hidden = !isAdmin;
-    $('#viewQuote').hidden = !isQuote;
-    $('#viewCheck').hidden = !isCheck;
-    if (isCheck) window.scrollTo(0, 0);
-    $('#swSite').classList.toggle('on', !isAdmin);
-    $('#swAdmin').classList.toggle('on', isAdmin);
-    if (isAdmin) {
-      var v = TITLES[h] ? h : 'admin';
-      document.querySelectorAll('.aview').forEach(function (s) { s.hidden = s.dataset.view !== v; });
-      document.querySelectorAll('.side a[data-v]').forEach(function (a) { a.classList.toggle('on', a.dataset.v === v); });
-      $('#admTitle').textContent = TITLES[v];
-      $('#viewAdmin').classList.remove('side-open');
-      window.scrollTo(0, 0);
-    } else if (isQuote || h === 'sayt') {
-      window.scrollTo(0, 0);
-    }
-  }
-  window.addEventListener('hashchange', route);
-
-  renderAll();
-  renderFees();
-  refreshPublic();
-  route();
-})();
-
-</script>
-
+<script>window.CALC = {"auctions":[{"id":1,"name":"Copart","fee_fixed":130,"fee_percent":0,"checked_at":"2026-10-09","buyer":[{"from":0,"to":49.99,"fixed":25,"pct":0},{"from":50,"to":99.99,"fixed":45,"pct":0},{"from":100,"to":199.99,"fixed":80,"pct":0},{"from":200,"to":299.99,"fixed":130,"pct":0},{"from":300,"to":349.99,"fixed":137.5,"pct":0},{"from":350,"to":399.99,"fixed":145,"pct":0},{"from":400,"to":449.99,"fixed":175,"pct":0},{"from":450,"to":499.99,"fixed":185,"pct":0},{"from":500,"to":549.99,"fixed":205,"pct":0},{"from":550,"to":599.99,"fixed":210,"pct":0},{"from":600,"to":699.99,"fixed":240,"pct":0},{"from":700,"to":799.99,"fixed":270,"pct":0},{"from":800,"to":899.99,"fixed":295,"pct":0},{"from":900,"to":999.99,"fixed":320,"pct":0},{"from":1000,"to":1199.99,"fixed":375,"pct":0},{"from":1200,"to":1299.99,"fixed":395,"pct":0},{"from":1300,"to":1399.99,"fixed":410,"pct":0},{"from":1400,"to":1499.99,"fixed":430,"pct":0},{"from":1500,"to":1599.99,"fixed":445,"pct":0},{"from":1600,"to":1699.99,"fixed":465,"pct":0},{"from":1700,"to":1799.99,"fixed":485,"pct":0},{"from":1800,"to":1999.99,"fixed":510,"pct":0},{"from":2000,"to":2399.99,"fixed":535,"pct":0},{"from":2400,"to":2499.99,"fixed":570,"pct":0},{"from":2500,"to":2999.99,"fixed":610,"pct":0},{"from":3000,"to":3499.99,"fixed":655,"pct":0},{"from":3500,"to":3999.99,"fixed":705,"pct":0},{"from":4000,"to":4499.99,"fixed":725,"pct":0},{"from":4500,"to":4999.99,"fixed":750,"pct":0},{"from":5000,"to":5499.99,"fixed":775,"pct":0},{"from":5500,"to":5999.99,"fixed":800,"pct":0},{"from":6000,"to":6499.99,"fixed":825,"pct":0},{"from":6500,"to":6999.99,"fixed":845,"pct":0},{"from":7000,"to":7499.99,"fixed":880,"pct":0},{"from":7500,"to":7999.99,"fixed":900,"pct":0},{"from":8000,"to":8499.99,"fixed":925,"pct":0},{"from":8500,"to":9999.99,"fixed":945,"pct":0},{"from":10000,"to":14999.99,"fixed":1000,"pct":0},{"from":15000,"to":999999999,"fixed":0,"pct":7.5}],"bid":[{"from":0,"to":99.99,"fixed":0,"pct":0},{"from":100,"to":499.99,"fixed":50,"pct":0},{"from":500,"to":999.99,"fixed":65,"pct":0},{"from":1000,"to":1499.99,"fixed":85,"pct":0},{"from":1500,"to":1999.99,"fixed":95,"pct":0},{"from":2000,"to":3999.99,"fixed":110,"pct":0},{"from":4000,"to":5999.99,"fixed":125,"pct":0},{"from":6000,"to":7999.99,"fixed":145,"pct":0},{"from":8000,"to":999999999,"fixed":160,"pct":0}]},{"id":2,"name":"IAAI","fee_fixed":125,"fee_percent":0,"checked_at":"2026-10-09","buyer":[{"from":0,"to":49.99,"fixed":25,"pct":0},{"from":50,"to":99.99,"fixed":45,"pct":0},{"from":100,"to":199.99,"fixed":80,"pct":0},{"from":200,"to":299.99,"fixed":130,"pct":0},{"from":300,"to":349.99,"fixed":137.5,"pct":0},{"from":350,"to":399.99,"fixed":145,"pct":0},{"from":400,"to":449.99,"fixed":175,"pct":0},{"from":450,"to":499.99,"fixed":185,"pct":0},{"from":500,"to":549.99,"fixed":205,"pct":0},{"from":550,"to":599.99,"fixed":210,"pct":0},{"from":600,"to":699.99,"fixed":240,"pct":0},{"from":700,"to":799.99,"fixed":270,"pct":0},{"from":800,"to":899.99,"fixed":295,"pct":0},{"from":900,"to":999.99,"fixed":320,"pct":0},{"from":1000,"to":1199.99,"fixed":375,"pct":0},{"from":1200,"to":1299.99,"fixed":395,"pct":0},{"from":1300,"to":1399.99,"fixed":410,"pct":0},{"from":1400,"to":1499.99,"fixed":430,"pct":0},{"from":1500,"to":1599.99,"fixed":445,"pct":0},{"from":1600,"to":1699.99,"fixed":465,"pct":0},{"from":1700,"to":1799.99,"fixed":485,"pct":0},{"from":1800,"to":1999.99,"fixed":510,"pct":0},{"from":2000,"to":2399.99,"fixed":535,"pct":0},{"from":2400,"to":2499.99,"fixed":570,"pct":0},{"from":2500,"to":2999.99,"fixed":610,"pct":0},{"from":3000,"to":3499.99,"fixed":655,"pct":0},{"from":3500,"to":3999.99,"fixed":705,"pct":0},{"from":4000,"to":4499.99,"fixed":725,"pct":0},{"from":4500,"to":4999.99,"fixed":750,"pct":0},{"from":5000,"to":5499.99,"fixed":775,"pct":0},{"from":5500,"to":5999.99,"fixed":800,"pct":0},{"from":6000,"to":6499.99,"fixed":825,"pct":0},{"from":6500,"to":6999.99,"fixed":845,"pct":0},{"from":7000,"to":7499.99,"fixed":880,"pct":0},{"from":7500,"to":7999.99,"fixed":900,"pct":0},{"from":8000,"to":8499.99,"fixed":925,"pct":0},{"from":8500,"to":9999.99,"fixed":945,"pct":0},{"from":10000,"to":14999.99,"fixed":1000,"pct":0},{"from":15000,"to":999999999,"fixed":0,"pct":7.5}],"bid":[{"from":0,"to":99.99,"fixed":0,"pct":0},{"from":100,"to":499.99,"fixed":50,"pct":0},{"from":500,"to":999.99,"fixed":65,"pct":0},{"from":1000,"to":1499.99,"fixed":85,"pct":0},{"from":1500,"to":1999.99,"fixed":95,"pct":0},{"from":2000,"to":3999.99,"fixed":110,"pct":0},{"from":4000,"to":5999.99,"fixed":125,"pct":0},{"from":6000,"to":7999.99,"fixed":145,"pct":0},{"from":8000,"to":999999999,"fixed":160,"pct":0}]}],"ports":[{"id":1,"name":"New Jersey (NJ)","ocean_price":1150},{"id":2,"name":"Savannah (GA)","ocean_price":1100},{"id":3,"name":"Houston (TX)","ocean_price":1200},{"id":4,"name":"Los Angeles (CA)","ocean_price":1550}],"types":[{"id":1,"name":"Sedan \/ Hetçbek","surcharge":0},{"id":2,"name":"Krossover \/ SUV","surcharge":150},{"id":3,"name":"Böyük SUV \/ Pikap","surcharge":300},{"id":4,"name":"Motosiklet","surcharge":-400}],"locations":[{"id":14,"state":"California","city":"Los Angeles","port_id":4,"land_price":175},{"id":16,"state":"California","city":"Sacramento","port_id":4,"land_price":375},{"id":15,"state":"California","city":"San Diego","port_id":4,"land_price":250},{"id":7,"state":"Florida","city":"Miami","port_id":2,"land_price":375},{"id":8,"state":"Florida","city":"Orlando","port_id":2,"land_price":325},{"id":6,"state":"Georgia","city":"Atlanta","port_id":2,"land_price":275},{"id":13,"state":"Illinois","city":"Chicago","port_id":1,"land_price":425},{"id":5,"state":"Massachusetts","city":"Boston","port_id":1,"land_price":325},{"id":2,"state":"New Jersey","city":"Avenel","port_id":1,"land_price":150},{"id":1,"state":"New Jersey","city":"Trenton","port_id":1,"land_price":175},{"id":3,"state":"New York","city":"Long Island","port_id":1,"land_price":250},{"id":9,"state":"North Carolina","city":"Raleigh","port_id":2,"land_price":325},{"id":4,"state":"Pennsylvania","city":"Philadelphia","port_id":1,"land_price":225},{"id":12,"state":"Texas","city":"Austin","port_id":3,"land_price":250},{"id":11,"state":"Texas","city":"Dallas","port_id":3,"land_price":275},{"id":10,"state":"Texas","city":"Houston","port_id":3,"land_price":150}],"tiers":{"duty_new":[{"from":0,"to":1500,"base":0,"per_cc":0.4},{"from":1501,"to":3000,"base":0,"per_cc":0.7},{"from":3001,"to":99999,"base":0,"per_cc":1.2}],"duty_used":[{"from":0,"to":1500,"base":0,"per_cc":0.7},{"from":1501,"to":3000,"base":0,"per_cc":1.2},{"from":3001,"to":99999,"base":0,"per_cc":1.5}],"excise":[{"from":0,"to":2000,"base":0,"per_cc":0.3},{"from":2001,"to":3000,"base":600,"per_cc":5},{"from":3001,"to":4000,"base":5600,"per_cc":13},{"from":4001,"to":5000,"base":18600,"per_cc":35},{"from":5001,"to":99999,"base":53600,"per_cc":70}]},"cfg":{"poti_baku":450,"service_fee":300,"insurance_percent":0,"usd_azn":1.7,"eur_azn":1.95,"vat_percent":18,"new_car_max_age":3,"old_car_age":7,"old_car_excise_extra":0,"ev_exempt":1,"hybrid_discount":0,"customs_fixed_fee":0,"year":2026}}; window.WA = "994554234456";</script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>
